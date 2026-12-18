@@ -1,0 +1,39 @@
+{
+  "site": {
+    "title": "Avenza Innovation Solutions",
+    "base_url": "https://avenzainnovationsolutions.com",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.svg",
+    "logo": "/images/logo.svg",
+    "logo_width": "210",
+    "logo_height": "50",
+    "logo_text": "Avenza Innovation Solutions"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "#",
+    "checklist_form_action": "#",
+    "apply_form_action": "#",
+    "copyright": "Copyright &copy; 2026 <strong><a href=\"https://avenzainnovationsolutions.com\">Avenza Innovation Solutions</a></strong>. All Rights Reserved.",
+    "footer_tagline": "Engineering scalable software, cloud infrastructure, cybersecurity, and AI solutions for modern enterprises.",
+    "footer_email": "contact@avenzainnovationsolutions.com",
+    "footer_phone": "(+1) 800-555-0194"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Book a Consultation",
+    "link": "/contact"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "Avenza Innovation Solutions",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "Avenza Innovation Solutions — Enterprise IT consulting, custom software development, cloud engineering, cybersecurity, and AI solutions."
+  }
+}

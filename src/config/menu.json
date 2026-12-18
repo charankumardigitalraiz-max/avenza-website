@@ -1,0 +1,116 @@
+{
+  "main": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "About",
+      "url": "/about"
+    },
+    {
+      "name": "Services",
+      "url": "/services",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "All IT Services",
+          "url": "/services"
+        },
+        {
+          "name": "Web Development",
+          "url": "/services/web-development"
+        },
+        {
+          "name": "Mobile App Development",
+          "url": "/services/mobile-development"
+        },
+        {
+          "name": "Cloud & DevOps",
+          "url": "/services/cloud-devops"
+        },
+        {
+          "name": "SAP Cloud Services",
+          "url": "/services/sap-cloud"
+        },
+        {
+          "name": "AI & Generative AI",
+          "url": "/services/ai-solutions"
+        },
+        {
+          "name": "Data Analytics & BI",
+          "url": "/services/data-analytics"
+        },
+        {
+          "name": "Cybersecurity & VAPT",
+          "url": "/services/cybersecurity"
+        },
+        {
+          "name": "Testing & QA",
+          "url": "/services/qa-testing"
+        }
+      ]
+    },
+    {
+      "name": "Tech & Domains",
+      "url": "/integrations"
+    },
+    {
+      "name": "Case Studies",
+      "url": "/case-study"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "footer_col_1_title": "Company",
+  "footer_col_2_title": "Solutions",
+  "footer_col_3_title": "Legal",
+  "footer_primary": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "About Us",
+      "url": "/about"
+    },
+    {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Tech & Domains",
+      "url": "/integrations"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "footer_resource": [
+    {
+      "name": "Case Studies",
+      "url": "/case-study"
+    },
+    {
+      "name": "Blog",
+      "url": "/blog"
+    },
+    {
+      "name": "Careers",
+      "url": "/careers"
+    }
+  ],
+  "footer_legal": [
+    {
+      "name": "Privacy Policy",
+      "url": "/privacy-policy"
+    },
+    {
+      "name": "Terms and Conditions",
+      "url": "/term-and-condition"
+    }
+  ]
+}
