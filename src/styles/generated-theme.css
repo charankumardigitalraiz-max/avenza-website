@@ -6,20 +6,20 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #937AFF;
-  --color-primary-light: #4D36D0;
+  --color-primary: #38BDF8;
+  --color-primary-light: #0284C7;
   --color-secondary: #FF5353;
-  --color-body: #03010E;
-  --color-border: #202128;
-  --color-light: #0B0C17;
-  --color-dark: #040404;
-  --color-text: #DAD4DE;
-  --color-text-dark: #817E84;
-  --color-text-light: #E5E5E5;
+  --color-body: #020617;
+  --color-border: #1E293B;
+  --color-light: #0B1120;
+  --color-dark: #010409;
+  --color-text: #CBD5E1;
+  --color-text-dark: #94A3B8;
+  --color-text-light: #F1F5F9;
 
   /* === Font Families === */
-  --font-primary: Inter Tight, sans-serif;
-  --font-secondary: Urbanist, sans-serif;
+  --font-primary: Quicksand, sans-serif;
+  --font-secondary: Quicksand, sans-serif;
 
   /* === Font Sizes === */
   --text-base: 16px;

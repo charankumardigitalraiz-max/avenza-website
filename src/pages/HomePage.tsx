@@ -37,17 +37,23 @@ const HomePage: React.FC = () => {
           </div>
           <div className="row justify-center">
             <div className="mb-20 text-center relative">
-              <h1 className="mb-8 lg:col-9 mx-auto text-h3 lg:text-h1 hasHighlight">
+              <h1
+                data-reveal-hero
+                className="mb-8 lg:col-9 mx-auto text-h3 lg:text-h1 hasHighlight"
+              >
                 End-to-End Web, Mobile, Cloud & AI Engineering for{" "}
                 <strong>Modern Enterprises</strong>
               </h1>
-              <p className="mb-10 lg:col-6 mx-auto">
+              <p data-reveal-hero className="mb-10 lg:col-6 mx-auto">
                 Avenza Innovation Solutions builds scalable web applications,
                 native & cross-platform mobile apps, SAP & cloud
                 infrastructure, cybersecurity, and AI systems — engineered for
                 measurable business impact.
               </p>
-              <div className="flex gap-4 justify-center items-center flex-wrap">
+              <div
+                data-reveal-hero
+                className="flex gap-4 justify-center items-center flex-wrap"
+              >
                 <a className="btn btn-primary" href="/features">
                   Explore Our Services
                 </a>
@@ -56,7 +62,7 @@ const HomePage: React.FC = () => {
                 </a>
               </div>
             </div>
-            <div className="col-12">
+            <div data-reveal-hero className="col-12">
               <div className="flex justify-center w-full perspective-near xl:perspective-dramatic">
                 <VideoShowcase />
               </div>
@@ -244,7 +250,7 @@ const HomePage: React.FC = () => {
       <section className="section py-12! xl:py-16!">
         <div className="container">
           <div className="section-container">
-            <div className="section-intro centralize">
+            <div data-reveal className="section-intro centralize">
               <h2 className="title hasHighlight">
                 Engineering Excellence Across{" "}
                 <strong>Every Digital Layer</strong>
@@ -257,7 +263,10 @@ const HomePage: React.FC = () => {
             </div>
             <div className="section-content">
               {/* Mobile & Tablet 2-column grid */}
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 xl:hidden">
+              <div
+                data-reveal-stagger
+                className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 xl:hidden"
+              >
                 {[
                   "Custom Web & SaaS Platforms",
                   "iOS, Android & Flutter Apps",
@@ -295,7 +304,7 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* Desktop horizontal pill rows */}
-              <div className="hidden xl:block">
+              <div data-reveal className="hidden xl:block">
                 <div className="feature-items-group mb-9">
                   {[
                     "Custom Web & SaaS Platforms",
@@ -372,7 +381,7 @@ const HomePage: React.FC = () => {
       <section className="section py-12! xl:py-16! relative overflow-hidden">
         <div className="container">
           <div className="section-container">
-            <div className="section-intro centralize">
+            <div data-reveal className="section-intro centralize">
               <h2 className="title hasHighlight">
                 What We Build & Deliver Across{" "}
                 <strong>Every Technology Domain</strong>
@@ -384,7 +393,10 @@ const HomePage: React.FC = () => {
               </p>
             </div>
             <div className="section-content">
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+              <div
+                data-reveal-stagger
+                className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
+              >
                 <ValueCard
                   logo="/images/value-proposition/values-icon-1.svg"
                   title="Web & Mobile Engineering"
@@ -487,10 +499,14 @@ const HomePage: React.FC = () => {
       />
 
       {/* Business Needs */}
-      <BusinessNeeds bnData={bnData} />
+      <div data-reveal>
+        <BusinessNeeds bnData={bnData} />
+      </div>
 
       {/* Comparison */}
-      <ComparisonRow comparisonData={comparisonData} />
+      <div data-reveal>
+        <ComparisonRow comparisonData={comparisonData} />
+      </div>
 
       {/* Testimonial Quote */}
       {/* <section className="section py-12! xl:py-16! overflow-hidden">
@@ -533,7 +549,7 @@ const HomePage: React.FC = () => {
             <div className="section-content">
               <div className="row g-4 items-center">
                 <div className="lg:col-5">
-                  <div className="flex flex-col">
+                  <div data-reveal-stagger className="flex flex-col">
                     <div className="blob-message relative z-1">
                       <span className="font-bold text-primary text-2xl sm:text-3xl mr-2">
                         150+
@@ -554,7 +570,7 @@ const HomePage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <div className="lg:col-7 max-lg:mt-10">
+                <div data-reveal className="lg:col-7 max-lg:mt-10">
                   <div className="rounded-4xl corner-squircle bg-linear-to-br from-light via-light/95 to-primary/15 border border-primary/30 shadow-[0_0_40px_rgba(147,122,255,0.14)] px-7 py-10">
                     <div className="text-primary">
                       <svg
@@ -681,46 +697,7 @@ const HomePage: React.FC = () => {
       </section> */}
 
       {/* Our Thought / CEO Letter */}
-      <OurStory ourStoryData={ourStoryData} />
-
-      {/* Tools, Frameworks & Cloud Ecosystems */}
-      <section className="section py-12! xl:py-16! relative isolate max-md:overflow-hidden">
-        <div className="container-sm">
-          <div className="section-container">
-            <div className="section-intro centralize">
-              <h2 className="title hasHighlight">
-                Tools, Frameworks & <strong>Cloud Ecosystems</strong>
-              </h2>
-            </div>
-            <div className="section-content">
-              <div className="flex items-center justify-start sm:justify-center flex-nowrap overflow-x-auto sm:overflow-visible py-4 gap-6 sm:gap-8 lg:gap-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {[
-                  { src: "/images/platforms-logo/react.svg", alt: "React", delay: "0s" },
-                  { src: "/images/integrations/nextjs.svg", alt: "Next.js", delay: "0.4s" },
-                  { src: "/images/integrations/flutter.svg", alt: "Flutter", delay: "0.8s" },
-                  { src: "/images/integrations/fastapi.png", alt: "FastAPI & Python", delay: "1.2s" },
-                  { src: "/images/integrations/aws.svg", alt: "AWS Cloud", delay: "1.6s" },
-                  { src: "/images/platforms-logo/docker.svg", alt: "Docker", delay: "2.0s" },
-                  { src: "/images/platforms-logo/github.svg", alt: "GitHub Actions", delay: "2.4s" },
-                  { src: "/images/platforms-logo/ubuntu.svg", alt: "Linux & Cloud", delay: "2.8s" },
-                ].map((tech, idx) => (
-                  <div
-                    key={idx}
-                    style={{ animationDelay: tech.delay }}
-                    className="group shrink-0 animate-float-icon will-change-transform transition-transform duration-300 hover:scale-115"
-                  >
-                    <ImageMod
-                      src={tech.src}
-                      alt={tech.alt}
-                      className="size-14 sm:size-16 lg:size-18 object-contain drop-shadow-[0_0_16px_rgba(147,122,255,0.25)] transition-all duration-300 group-hover:drop-shadow-[0_0_24px_rgba(147,122,255,0.6)]"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* <OurStory ourStoryData={ourStoryData} /> */}
 
       {/* Lead Generation */}
       {/* <LeadGeneration
@@ -747,9 +724,13 @@ const HomePage: React.FC = () => {
 
       {/* <Testimonial testimonialData={testimonialData} /> */}
 
-      <Faq faqData={faqData} />
+      <div data-reveal>
+        <Faq faqData={faqData} />
+      </div>
 
-      <CallToAction ctaData={ctaData} />
+      <div data-reveal>
+        <CallToAction ctaData={ctaData} />
+      </div>
     </Layout>
   );
 };

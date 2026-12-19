@@ -1,8 +1,8 @@
 import React from "react";
 import Layout from "@/components/Layout";
-import DynamicIcon from "@/helpers/DynamicIcon";
 import CallToAction from "@/layouts/components/CallToAction";
 import Faq from "@/layouts/components/Faq";
+import Logo3D from "@/layouts/components/Logo3D";
 import { integrationsData } from "@/data/pages";
 import { ctaData, faqData } from "@/data/sections";
 
@@ -79,56 +79,15 @@ const TechDomainsPage: React.FC = () => {
               {integrationsData.integrations.items.map((item, idx) => {
                 const imgSrc = logoImageMap[item.title];
                 return (
-                  <div
+                  <Logo3D
                     key={idx}
-                    style={{
-                      animationDelay: `${idx * 0.15}s`,
-                      perspective: "900px",
-                    }}
-                    className="group flex flex-col items-center text-center animate-float-icon will-change-transform"
-                  >
-                    {/* 3D Tilted Floating Logo + Depth Floor Shadow */}
-                    <div className="relative mb-5 flex flex-col items-center justify-center">
-                      <div
-                        className="h-14 sm:h-16 flex items-center justify-center transition-all duration-500 ease-out transform-3d group-hover:scale-120 group-hover:-translate-y-2.5"
-                        style={{
-                          transform:
-                            idx % 2 === 0
-                              ? "rotateX(14deg) rotateY(-14deg)"
-                              : "rotateX(14deg) rotateY(14deg)",
-                        }}
-                      >
-                        <div className="transition-transform duration-500 ease-out group-hover:rotate-0 drop-shadow-[0_14px_18px_rgba(0,0,0,0.75)] drop-shadow-[0_0_24px_rgba(147,122,255,0.55)] group-hover:drop-shadow-[0_22px_28px_rgba(147,122,255,0.85)]">
-                          {imgSrc ? (
-                            <img
-                              src={imgSrc}
-                              alt={item.title}
-                              className="h-12 sm:h-14 w-auto object-contain"
-                            />
-                          ) : (
-                            <DynamicIcon
-                              icon={item.icon}
-                              className={`text-5xl sm:text-[54px] ${item.class || ""}`}
-                            />
-                          )}
-                        </div>
-                      </div>
-
-                      {/* 3D Ground Shadow Plane */}
-                      <span
-                        className="mt-2.5 block w-12 h-2.5 rounded-full transition-all duration-500 group-hover:w-16 group-hover:opacity-90 opacity-60"
-                        style={{
-                          background:
-                            "radial-gradient(ellipse at center, rgba(147, 122, 255, 0.55) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 75%)",
-                          transform: "rotateX(70deg)",
-                        }}
-                      />
-                    </div>
-
-                    <h3 className="text-sm sm:text-base font-semibold text-white/90 group-hover:text-white transition-colors leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
+                    name={item.title}
+                    img={imgSrc}
+                    icon={item.icon}
+                    color={item.class}
+                    delay={idx * 0.25}
+                    size="lg"
+                  />
                 );
               })}
             </div>

@@ -36,10 +36,10 @@ const Header: React.FC<HeaderProps> = ({ pathname = "/" }) => {
   return (
     <header
       className={`header z-50 w-full transition-all duration-300 ${
-        settings.sticky_header ? "fixed top-0" : ""
+        settings.sticky_header ? "fixed top-0 left-0 right-0" : "sticky top-0"
       } ${
         scrolled
-          ? "max-lg:bg-body/95! max-lg:backdrop-blur-md! max-lg:border-b max-lg:border-white/10 max-lg:py-4!"
+          ? "bg-body/92! backdrop-blur-xl! border-b border-white/10 py-3! shadow-[0_10px_30px_-10px_rgba(0,0,0,0.65)]"
           : ""
       }`}
     >
@@ -90,16 +90,15 @@ const Header: React.FC<HeaderProps> = ({ pathname = "/" }) => {
                   />
                   <label
                     htmlFor={`submenu-${menuItem.name}`}
-                    className={`nav-link inline-flex items-center gap-1 ${
-                      pathname.startsWith("/services") ||
+                    className={`nav-link inline-flex items-center gap-1 ${pathname.startsWith("/services") ||
                       pathname.startsWith("/features") ||
                       menuItem.children?.map(({ url }) => url).includes(pathname) ||
                       menuItem.children
                         ?.map(({ url }) => `${url}/`)
                         .includes(pathname)
-                        ? "active"
-                        : ""
-                    }`}
+                      ? "active"
+                      : ""
+                      }`}
                   >
                     {menuItem.name}
                     <svg className="h-4 w-4 fill-current transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20">
@@ -112,12 +111,11 @@ const Header: React.FC<HeaderProps> = ({ pathname = "/" }) => {
                         <a
                           href={child.url}
                           aria-label={child.name}
-                          className={`nav-dropdown-link block px-3! py-2! rounded-xl text-sm! transition-colors ${
-                            pathname === `${child.url}/` ||
+                          className={`nav-dropdown-link block px-3! py-2! rounded-xl text-sm! font-medium! transition-colors ${pathname === `${child.url}/` ||
                             pathname === child.url
-                              ? "active text-primary! bg-primary/10"
-                              : "text-text-light! hover:text-white! hover:bg-white/5"
-                          }`}
+                            ? "active text-primary! bg-primary/10 font-semibold!"
+                            : "text-text-light! hover:text-white! hover:bg-white/5"
+                            }`}
                         >
                           {child.name}
                         </a>
@@ -130,9 +128,9 @@ const Header: React.FC<HeaderProps> = ({ pathname = "/" }) => {
                   <a
                     href={menuItem.url}
                     className={`nav-link block ${pathname === `${menuItem.url}/` ||
-                        pathname === menuItem.url
-                        ? "active"
-                        : ""
+                      pathname === menuItem.url
+                      ? "active"
+                      : ""
                       }`}
                   >
                     {menuItem.name}

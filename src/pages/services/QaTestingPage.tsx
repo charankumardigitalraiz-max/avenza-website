@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import DynamicIcon from "@/helpers/DynamicIcon";
 import CallToAction from "@/layouts/components/CallToAction";
 import Faq from "@/layouts/components/Faq";
+import Logo3D from "@/layouts/components/Logo3D";
 import ProcessCard from "@/layouts/components/ProcessCard";
 import { ctaData, faqData } from "@/data/sections";
 import { servicesDirectory } from "@/data/services";
@@ -130,7 +131,7 @@ const QaTestingPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-260 -z-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(147, 122, 255, 0.35) 0%, rgba(77, 54, 208, 0.14) 38%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 14%, transparent) 38%, transparent 70%)",
           }}
         ></div>
       </section>
@@ -159,6 +160,7 @@ const QaTestingPage: React.FC = () => {
             <p className="subtitle">{service.shortDesc}</p>
           </div>
 
+          {/* Unique Asymmetric QA Test-Ticket Gate Cards */}
           <div
             data-reveal-stagger
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -167,8 +169,8 @@ const QaTestingPage: React.FC = () => {
               const capMeta = [
                 { icon: "FaCheckDouble", accent: "#3DDC84" },
                 { icon: "FaCode", accent: "#F59E0B" },
-                { icon: "FaGaugeHigh", accent: "#937AFF" },
-                { icon: "FaMobileScreen", accent: "#38BDF8" },
+                { icon: "FaGaugeHigh", accent: "#38BDF8" },
+                { icon: "FaMobileScreen", accent: "#A855F7" },
                 { icon: "FaUniversalAccess", accent: "#F472B6" },
                 { icon: "FaClipboardCheck", accent: "#22D3EE" },
               ][idx % 6];
@@ -176,42 +178,35 @@ const QaTestingPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative rounded-3xl border border-white/12 bg-linear-to-b from-light/90 via-body/95 to-primary/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_22px_55px_-18px_rgba(147,122,255,0.42)] overflow-hidden"
+                  className="group relative rounded-r-2xl rounded-l-md border border-white/12 border-l-4 bg-body/90 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 overflow-hidden"
+                  style={{ borderLeftColor: capMeta.accent }}
                 >
-                  <div
-                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${capMeta.accent}, transparent)`,
-                    }}
-                  />
-
-                  <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-center justify-between gap-3 mb-5">
                     <div
-                      className="size-12 rounded-2xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
+                      className="size-11 rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${capMeta.accent} 16%, transparent)`,
-                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 42%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 40%, transparent)`,
                         color: capMeta.accent,
                       }}
                     >
-                      <DynamicIcon icon={capMeta.icon} className="text-xl" />
+                      <DynamicIcon icon={capMeta.icon} className="text-lg" />
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
+                        color: capMeta.accent,
+                      }}
+                    >
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
-                        style={{
-                          backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
-                          border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
-                          color: capMeta.accent,
-                        }}
-                      >
-                        {cap.tag}
-                      </span>
-                      <span className="text-xs font-bold text-white/30">
-                        0{idx + 1}
-                      </span>
-                    </div>
+                        className="size-1.5 rounded-full"
+                        style={{ backgroundColor: capMeta.accent }}
+                      />
+                      PASS · {cap.tag}
+                    </span>
                   </div>
 
                   <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
@@ -232,22 +227,27 @@ const QaTestingPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               QA Automation Stack
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              E2E Frameworks &{" "}
-              <span className="bg-linear-to-r from-emerald-400 via-primary to-sky-400 bg-clip-text text-transparent">
-                CI Quality Gates
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              E2E Frameworks &amp; <strong>CI Quality Gates</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
-          <div data-reveal-stagger className="space-y-8 max-w-4xl mx-auto">
+          {/* Unique 2-Stage CI Quality Gate Pipeline with Logo3D */}
+          <div
+            data-reveal-stagger
+            className="relative grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch"
+          >
+            {/* Center Gate Arrow Connector (desktop) */}
+            <div className="hidden lg:grid place-items-center size-10 rounded-full bg-body border border-emerald-400/50 text-emerald-300 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_0_18px_rgba(52,211,153,0.4)]">
+              <DynamicIcon icon="FaArrowRight" className="text-xs" />
+            </div>
+
             {[
               {
                 label: "E2E & Load Testing",
@@ -256,55 +256,33 @@ const QaTestingPage: React.FC = () => {
               },
               {
                 label: "Contracts & CI Gates",
-                accent: "#937AFF",
+                accent: "#38BDF8",
                 items: service.techStack.slice(3, 6),
               },
-            ].map((row, rIdx) => (
+            ].map((gate, gIdx) => (
               <div
-                key={rIdx}
-                className="flex flex-col items-center text-center gap-6 py-6 border-b border-white/10 last:border-b-0"
+                key={gIdx}
+                className="rounded-3xl border border-white/12 bg-body/85 p-6 sm:p-8 flex flex-col items-center text-center justify-between"
               >
-                <div className="flex items-center justify-center gap-4 w-full max-w-md">
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/12 bg-light/70 mb-7">
                   <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
+                    className="size-2 rounded-full"
+                    style={{ backgroundColor: gate.accent }}
                   />
-                  <div className="inline-flex items-center gap-2.5">
-                    <span
-                      className="text-xs font-bold font-mono"
-                      style={{ color: row.accent }}
-                    >
-                      0{rIdx + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-white">
-                      {row.label}
-                    </span>
-                  </div>
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(270deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-white">
+                    Gate 0{gIdx + 1} · {gate.label}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-                  {row.items.map((tech, tIdx) => (
-                    <div
+                <div className="grid grid-cols-3 gap-5 w-full place-items-center">
+                  {gate.items.map((tech, tIdx) => (
+                    <Logo3D
                       key={tIdx}
-                      style={{ animationDelay: `${(rIdx * 3 + tIdx) * 0.2}s` }}
-                      className="group flex flex-col items-center gap-2 animate-float-icon will-change-transform transition-transform duration-300 hover:scale-110"
-                    >
-                      <DynamicIcon
-                        icon={tech.icon}
-                        className={`text-4xl sm:text-[42px] ${tech.color}`}
-                      />
-                      <span className="text-xs font-medium text-text-light/80 group-hover:text-white transition-colors">
-                        {tech.name}
-                      </span>
-                    </div>
+                      name={tech.name}
+                      icon={tech.icon}
+                      color={tech.color}
+                      delay={(gIdx * 3 + tIdx) * 0.3}
+                    />
                   ))}
                 </div>
               </div>
@@ -318,19 +296,15 @@ const QaTestingPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               QA Workflow
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Release with{" "}
-              <span className="bg-linear-to-r from-emerald-400 via-primary to-sky-400 bg-clip-text text-transparent">
-                Zero Regressions
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Release with <strong>Zero Regressions</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
           <div data-reveal-stagger className="grid md:grid-cols-3 gap-6">
@@ -346,9 +320,9 @@ const QaTestingPage: React.FC = () => {
         </div>
       </section>
 
-      <div data-reveal>
+      {/* <div data-reveal>
         <Faq faqData={faqData} />
-      </div>
+      </div> */}
       <CallToAction ctaData={ctaData} />
     </Layout>
   );

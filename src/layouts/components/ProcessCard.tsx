@@ -14,33 +14,52 @@ const ProcessCard: React.FC<ProcessCardProps> = ({ logo, title, content }) => {
 
   return (
     <div
-      className="group relative p-6 sm:p-7 xl:p-8 rounded-3xl border border-primary/30 hover:border-primary/70 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_55px_-16px_rgba(147,122,255,0.42)] flex flex-col items-center text-center overflow-hidden"
+      className="group relative rounded-3xl border border-primary/25 hover:border-primary/65 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_55px_-16px_rgba(56,189,248,0.3)] flex flex-col justify-between text-left overflow-hidden"
       style={{
         background:
-          "linear-gradient(155deg, color-mix(in srgb, var(--color-primary) 18%, var(--color-body)) 0%, var(--color-body) 58%, color-mix(in srgb, var(--color-primary-light) 22%, var(--color-body)) 100%)",
+          "linear-gradient(150deg, color-mix(in srgb, var(--color-primary) 14%, var(--color-light)) 0%, var(--color-body) 58%, color-mix(in srgb, var(--color-primary-light) 18%, var(--color-body)) 100%)",
       }}
     >
-      {/* Top luminous hairline */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-linear-to-r from-transparent via-primary/80 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300" />
-
-      {/* Elevated Icon Container */}
-      <div className="relative mb-4 size-14 rounded-2xl bg-primary/18 border border-primary/40 grid place-items-center shadow-[0_8px_24px_-6px_rgba(147,122,255,0.45)] group-hover:scale-110 transition-transform duration-300">
-        <ImageMod src={logo} alt={`${cleanTitle} icon`} className="size-8 object-contain" />
-      </div>
-
+      {/* Oversized Watermark Step Number */}
       {stepNum && (
-        <span className="mb-2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/20 border border-primary/35 text-[11px] font-bold tracking-widest text-primary uppercase">
-          Step {stepNum}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-3 right-5 text-6xl sm:text-7xl font-bold font-secondary leading-none text-primary/10 group-hover:text-primary/20 transition-colors duration-300"
+        >
+          {stepNum}
         </span>
       )}
 
-      <h3 className="text-h5-sm font-bold font-secondary text-white group-hover:text-primary transition-colors">
-        {cleanTitle}
-      </h3>
-      <div className="w-12 h-0.5 my-3 rounded-full bg-linear-to-r from-primary/25 via-primary to-primary/25" />
-      <p className="text-sm sm:text-base text-text-light/85 leading-relaxed">
-        {content}
-      </p>
+      <div className="relative z-10">
+        {/* Top Row: Icon Badge & Step Pill */}
+        <div className="flex items-center gap-3.5 mb-5">
+          <div className="size-12 rounded-2xl bg-primary/15 border border-primary/40 grid place-items-center shadow-[0_8px_20px_-6px_rgba(56,189,248,0.4)] group-hover:scale-110 transition-transform duration-300 shrink-0">
+            <ImageMod
+              src={logo}
+              alt={`${cleanTitle} icon`}
+              className="size-7 object-contain"
+            />
+          </div>
+
+          {stepNum && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/35 text-[11px] font-bold tracking-widest text-primary uppercase">
+              <span className="size-1.5 rounded-full bg-primary" />
+              Phase {stepNum}
+            </span>
+          )}
+        </div>
+
+        <h3 className="text-lg sm:text-xl font-bold font-secondary text-white group-hover:text-primary transition-colors leading-snug mb-2.5">
+          {cleanTitle}
+        </h3>
+
+        <p className="text-sm text-text-light/80 leading-relaxed">{content}</p>
+      </div>
+
+      {/* Animated Bottom Accent Bar */}
+      <div className="mt-6 pt-3 border-t border-white/10 relative">
+        <div className="h-0.5 w-12 group-hover:w-full rounded-full bg-linear-to-r from-primary to-primary-light transition-all duration-500" />
+      </div>
     </div>
   );
 };

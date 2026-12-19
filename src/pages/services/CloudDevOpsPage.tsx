@@ -4,6 +4,7 @@ import DynamicIcon from "@/helpers/DynamicIcon";
 import CallToAction from "@/layouts/components/CallToAction";
 import ComparisonRow from "@/layouts/components/ComparisonRow";
 import Faq from "@/layouts/components/Faq";
+import Logo3D from "@/layouts/components/Logo3D";
 import ProcessCard from "@/layouts/components/ProcessCard";
 import { comparisonData, ctaData, faqData } from "@/data/sections";
 import { servicesDirectory } from "@/data/services";
@@ -110,7 +111,7 @@ const CloudDevOpsPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-260 -z-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(147, 122, 255, 0.35) 0%, rgba(77, 54, 208, 0.14) 38%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 14%, transparent) 38%, transparent 70%)",
           }}
         ></div>
       </section>
@@ -139,16 +140,17 @@ const CloudDevOpsPage: React.FC = () => {
             <p className="subtitle">{service.shortDesc}</p>
           </div>
 
+          {/* Unique 2-Column Infrastructure Blueprint Cards with Corner Brackets */}
           <div
             data-reveal-stagger
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid md:grid-cols-2 gap-5 lg:gap-6"
           >
             {service.capabilities.map((cap, idx) => {
               const capMeta = [
                 { icon: "FaCloud", accent: "#FF9900" },
                 { icon: "FaDocker", accent: "#2496ED" },
-                { icon: "FaRocket", accent: "#937AFF" },
-                { icon: "FaGears", accent: "#38BDF8" },
+                { icon: "FaRocket", accent: "#38BDF8" },
+                { icon: "FaGears", accent: "#A855F7" },
                 { icon: "FaBolt", accent: "#34D399" },
                 { icon: "FaServer", accent: "#F472B6" },
               ][idx % 6];
@@ -156,50 +158,61 @@ const CloudDevOpsPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative rounded-3xl border border-white/12 bg-linear-to-b from-light/90 via-body/95 to-primary/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_22px_55px_-18px_rgba(147,122,255,0.42)] overflow-hidden"
+                  className="group relative rounded-2xl border border-white/12 bg-body/85 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/55 overflow-hidden"
                 >
-                  <div
-                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${capMeta.accent}, transparent)`,
-                    }}
+                  {/* Top-left & Bottom-right Blueprint L-Brackets */}
+                  <span
+                    className="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 rounded-tl-2xl opacity-75 group-hover:w-7 group-hover:h-7 transition-all duration-300"
+                    style={{ borderColor: capMeta.accent }}
+                  />
+                  <span
+                    className="pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 rounded-br-2xl opacity-75 group-hover:w-7 group-hover:h-7 transition-all duration-300"
+                    style={{ borderColor: capMeta.accent }}
                   />
 
-                  <div className="flex items-start justify-between gap-3 mb-5">
-                    <div
-                      className="size-12 rounded-2xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
+                  {/* Top Node Status Strip */}
+                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-white/60">
+                      <span
+                        className="size-2 rounded-full"
+                        style={{ backgroundColor: capMeta.accent }}
+                      />
+                      NODE 0{idx + 1}
+                    </span>
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 16%, transparent)`,
-                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 42%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
+                        color: capMeta.accent,
+                      }}
+                    >
+                      {cap.tag}
+                    </span>
+                  </div>
+
+                  {/* Side-by-Side Icon + Content */}
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="size-12 rounded-xl grid place-items-center shrink-0 transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 15%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 40%, transparent)`,
                         color: capMeta.accent,
                       }}
                     >
                       <DynamicIcon icon={capMeta.icon} className="text-xl" />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
-                        style={{
-                          backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
-                          border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
-                          color: capMeta.accent,
-                        }}
-                      >
-                        {cap.tag}
-                      </span>
-                      <span className="text-xs font-bold text-white/30">
-                        0{idx + 1}
-                      </span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold font-secondary text-white mb-1.5 group-hover:text-primary transition-colors">
+                        {cap.title}
+                      </h3>
+                      <p className="text-sm text-text-light/80 leading-relaxed">
+                        {cap.desc}
+                      </p>
                     </div>
                   </div>
-
-                  <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
-                    {cap.title}
-                  </h3>
-                  <p className="text-sm text-text-light/80 leading-relaxed">
-                    {cap.desc}
-                  </p>
                 </div>
               );
             })}
@@ -207,27 +220,26 @@ const CloudDevOpsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Cloud & DevOps Direct Logo Ecosystem */}
+      {/* Cloud & DevOps Unified Topology Panel */}
       <section className="section py-12! xl:py-16!">
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Infrastructure Stack
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Cloud Platforms &{" "}
-              <span className="bg-linear-to-r from-primary via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                Automation Tooling
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Cloud Platforms &amp; <strong>Automation Tooling</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
-          <div data-reveal-stagger className="space-y-8 max-w-4xl mx-auto">
+          <div
+            data-reveal-stagger
+            className="max-w-5xl mx-auto rounded-3xl border border-white/12 bg-linear-to-b from-light/70 via-body/95 to-primary/8 p-6 sm:p-10 space-y-8 relative overflow-hidden"
+          >
             {[
               {
                 label: "Cloud Providers",
@@ -252,58 +264,43 @@ const CloudDevOpsPage: React.FC = () => {
             ].map((row, rIdx) => (
               <div
                 key={rIdx}
-                className="flex flex-col items-center text-center gap-6 py-6 border-b border-white/10 last:border-b-0"
+                className="relative flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 pb-8 border-b border-white/10 last:border-b-0 last:pb-0"
               >
-                <div className="flex items-center justify-center gap-4 w-full max-w-md">
+                {/* Left Stage Tag */}
+                <div className="lg:w-56 shrink-0 flex items-center justify-center lg:justify-start gap-3">
                   <span
-                    className="h-px flex-1"
+                    className="size-8 rounded-lg grid place-items-center text-xs font-mono font-bold border"
                     style={{
-                      background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
+                      color: row.accent,
+                      borderColor: `color-mix(in srgb, ${row.accent} 45%, transparent)`,
+                      backgroundColor: `color-mix(in srgb, ${row.accent} 14%, transparent)`,
                     }}
-                  />
-                  <div className="inline-flex items-center gap-2.5">
-                    <span
-                      className="text-xs font-bold font-mono"
-                      style={{ color: row.accent }}
-                    >
-                      0{rIdx + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-white">
-                      {row.label}
-                    </span>
-                  </div>
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(270deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
+                  >
+                    0{rIdx + 1}
+                  </span>
+                  <span className="text-sm font-bold uppercase tracking-[0.18em] text-white">
+                    {row.label}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-                  {row.items.map((tech, tIdx) => (
-                    <div
-                      key={tIdx}
-                      style={{ animationDelay: `${(rIdx * 3 + tIdx) * 0.2}s` }}
-                      className="group flex flex-col items-center gap-2 animate-float-icon will-change-transform transition-transform duration-300 hover:scale-110"
-                    >
-                      {tech.img ? (
-                        <img
-                          src={tech.img}
-                          alt={tech.name}
-                          className="h-10 sm:h-12 w-auto object-contain"
-                        />
-                      ) : (
-                        <DynamicIcon
-                          icon={tech.icon!}
-                          className={`text-4xl sm:text-[42px] ${tech.color}`}
-                        />
-                      )}
-                      <span className="text-xs font-medium text-text-light/80 group-hover:text-white transition-colors">
-                        {tech.name}
-                      </span>
-                    </div>
-                  ))}
+                {/* Right Connected Bus + 3D Balls */}
+                <div className="relative flex-1">
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block absolute left-8 right-8 top-8 border-t border-dashed border-white/20 z-0"
+                  />
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 relative z-10 place-items-center">
+                    {row.items.map((tech, tIdx) => (
+                      <Logo3D
+                        key={tIdx}
+                        name={tech.name}
+                        img={tech.img}
+                        icon={tech.icon}
+                        color={tech.color}
+                        delay={(rIdx * 3 + tIdx) * 0.3}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
@@ -318,19 +315,15 @@ const CloudDevOpsPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Execution Model
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              How We Modernize{" "}
-              <span className="bg-linear-to-r from-primary via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                Cloud Operations
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              How We Modernize <strong>Cloud Operations</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
           <div data-reveal-stagger className="grid md:grid-cols-3 gap-6">
@@ -346,9 +339,9 @@ const CloudDevOpsPage: React.FC = () => {
         </div>
       </section>
 
-      <div data-reveal>
+      {/* <div data-reveal>
         <Faq faqData={faqData} />
-      </div>
+      </div> */}
       <CallToAction ctaData={ctaData} />
     </Layout>
   );

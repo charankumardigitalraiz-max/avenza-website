@@ -93,7 +93,7 @@ const ServicesPage: React.FC = () => {
           <div className="flex items-center w-max gap-4 animate-marquee-left hover:[animation-play-state:paused]">
             {[...servicesDirectory, ...servicesDirectory].map((svc, idx) => {
               const accent =
-                badgeColors[idx % servicesDirectory.length] || "#937AFF";
+                badgeColors[idx % servicesDirectory.length] || "#38BDF8";
               return (
                 <a
                   key={`${svc.slug}-${idx}`}
@@ -128,7 +128,7 @@ const ServicesPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-260 -z-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(147, 122, 255, 0.35) 0%, rgba(77, 54, 208, 0.14) 38%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 14%, transparent) 38%, transparent 70%)",
           }}
         ></div>
       </section>
@@ -154,83 +154,86 @@ const ServicesPage: React.FC = () => {
                 and engineering workflows.
               </p>
             </div>
+            {/* Unique 2-Column Horizontal Practice Index Directory */}
             <div
               data-reveal-stagger
-              className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+              className="grid lg:grid-cols-2 gap-4 sm:gap-5"
             >
-              {servicesDirectory.map((svc, idx) => (
-                <a
-                  key={svc.slug}
-                  href={`/services/${svc.slug}`}
-                  className="group relative rounded-3xl p-6 bg-linear-to-b from-light/85 via-body/95 to-primary/10 border border-white/12 hover:border-primary/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_55px_-18px_rgba(147,122,255,0.42)] flex flex-col justify-between overflow-hidden"
-                >
-                  {/* Top luminous hairline on hover */}
-                  <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-linear-to-r from-transparent via-primary/85 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  {/* Subtle corner radial glow on hover */}
-                  <div
-                    className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background:
-                        "radial-gradient(circle, rgba(147, 122, 255, 0.25) 0%, transparent 70%)",
-                    }}
-                  />
-
-                  <div className="relative z-10">
-                    {/* Top Row: Elevated Icon + Practice Index & Metric */}
-                    <div className="flex items-start justify-between gap-2 mb-5">
-                      <div className="size-12 rounded-2xl bg-linear-to-br from-primary/25 to-primary-light/20 border border-primary/40 text-white grid place-items-center shadow-[0_8px_20px_-6px_rgba(147,122,255,0.4)] group-hover:scale-110 group-hover:bg-primary group-hover:border-primary transition-all duration-300">
-                        <DynamicIcon icon={svc.icon} className="text-xl" />
-                      </div>
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="text-[11px] font-bold tracking-widest text-white/40">
+              {servicesDirectory.map((svc, idx) => {
+                const accent =
+                  badgeColors[idx % servicesDirectory.length] || "#38BDF8";
+                return (
+                  <a
+                    key={svc.slug}
+                    href={`/services/${svc.slug}`}
+                    className="group relative rounded-2xl p-5 sm:p-6 bg-body/90 border border-white/12 hover:border-primary/60 transition-all duration-300 hover:-translate-y-1 flex items-start justify-between gap-4 overflow-hidden"
+                  >
+                    {/* Left Icon + Index */}
+                    <div className="flex items-start gap-4 min-w-0">
+                      <div className="flex flex-col items-center gap-1.5 shrink-0">
+                        <div
+                          className="size-12 rounded-2xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
+                          style={{
+                            backgroundColor: `color-mix(in srgb, ${accent} 16%, transparent)`,
+                            border: `1px solid color-mix(in srgb, ${accent} 42%, transparent)`,
+                            color: accent,
+                          }}
+                        >
+                          <DynamicIcon icon={svc.icon} className="text-xl" />
+                        </div>
+                        <span className="text-[11px] font-mono font-bold text-white/35">
                           0{idx + 1}
                         </span>
-                        <span className="text-[11px] font-semibold text-white bg-primary/20 border border-primary/35 px-2.5 py-0.5 rounded-full">
-                          {svc.statVal}
-                        </span>
+                      </div>
+
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                          <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
+                            {svc.badge}
+                          </h3>
+                          <span
+                            className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                            style={{
+                              backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
+                              color: accent,
+                            }}
+                          >
+                            {svc.statVal}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-text-light/80 leading-relaxed mb-3">
+                          {svc.shortDesc}
+                        </p>
+
+                        {/* {svc.techStack && svc.techStack.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {svc.techStack.slice(0, 3).map((tool, tIdx) => (
+                              <span
+                                key={tIdx}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-white/75"
+                              >
+                                <span
+                                  className="size-1.5 rounded-full shrink-0"
+                                  style={{ backgroundColor: tool.color }}
+                                />
+                                {tool.name}
+                              </span>
+                            ))}
+                          </div>
+                        )} */}
                       </div>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors leading-snug">
-                      {svc.badge}
-                    </h3>
-                    <p className="text-sm text-text-light/80 leading-relaxed mb-4">
-                      {svc.shortDesc}
-                    </p>
-
-                    {/* Key Tech Stack Chips */}
-                    {svc.techStack && svc.techStack.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {svc.techStack.slice(0, 3).map((tool, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/6 border border-white/10 text-[11px] text-white/75"
-                          >
-                            <span
-                              className="size-1.5 rounded-full shrink-0"
-                              style={{ backgroundColor: tool.color }}
-                            />
-                            {tool.name}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs sm:text-sm font-semibold text-white/90 group-hover:text-primary transition-colors">
-                      Explore Practice
+                    {/* Right Arrow */}
+                    <span className="size-9 rounded-full bg-white/5 border border-white/12 group-hover:bg-primary group-hover:border-primary text-white grid place-items-center shrink-0 self-center transition-all duration-300">
+                      <DynamicIcon
+                        icon="FaArrowRight"
+                        className="text-xs transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
                     </span>
-                    <span className="size-8 rounded-full bg-white/6 border border-white/12 group-hover:bg-primary group-hover:border-primary text-white grid place-items-center transition-all duration-300">
-                      <span className="text-sm transition-transform duration-300 group-hover:translate-x-0.5">
-                        →
-                      </span>
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -239,7 +242,7 @@ const ServicesPage: React.FC = () => {
 
       {/* Smart Platform */}
       {featuresData.smart_platform.enable && (
-        <section className="section py-10! xl:py-12! relative">
+        <section className="section py-10! xl:py-12! relative overflow-x-clip">
           <div className="container">
             <div className="section-container gap-8! lg:gap-10!">
               <div data-reveal className="section-intro centralize gap-y-3!">
@@ -283,7 +286,7 @@ const ServicesPage: React.FC = () => {
                   data-reveal
                   className={`lg:col-6 ${section.reverse ? "lg:order-2" : ""}`}
                 >
-                  <div className="group rounded-3xl border border-white/12 bg-linear-to-br from-light/75 to-primary/10 p-3 sm:p-4 shadow-[0_20px_60px_-20px_rgba(77,54,208,0.28)] overflow-hidden">
+                  <div className="group rounded-3xl border border-white/12 bg-linear-to-br from-light/75 to-primary/10 p-3 sm:p-4 shadow-[0_20px_60px_-20px_color-mix(in_srgb,var(--color-primary)_28%,transparent)] overflow-hidden">
                     <ImageMod
                       src={section.image}
                       alt={section.title}
@@ -299,18 +302,18 @@ const ServicesPage: React.FC = () => {
                     className="title hasHighlight mb-6 lg:mb-8"
                     dangerouslySetInnerHTML={{ __html: section.title }}
                   />
-                  <div data-reveal-stagger className="grid sm:grid-cols-2 gap-5">
+                  <div data-reveal-stagger className="grid sm:grid-cols-2 gap-6">
                     {section.items.map((item, i) => (
                       <div
                         key={i}
-                        className="group p-6 rounded-2xl bg-light/80 border border-white/10 hover:border-primary/45 transition-all duration-300 hover:-translate-y-1"
+                        className="group border-l-2 border-primary/45 hover:border-primary pl-5 py-1.5 transition-colors duration-300"
                       >
-                        <div className="size-11 rounded-xl bg-primary/15 border border-primary/30 text-primary grid place-items-center mb-4 transition-transform duration-300 group-hover:scale-110">
-                          <DynamicIcon icon={item.icon} className="text-xl" />
+                        <div className="flex items-center gap-3 mb-2">
+                          <DynamicIcon icon={item.icon} className="text-lg text-primary shrink-0" />
+                          <h3 className="text-h6 font-bold font-secondary text-white group-hover:text-primary transition-colors">
+                            {item.title}
+                          </h3>
                         </div>
-                        <h3 className="text-h6 font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
-                          {item.title}
-                        </h3>
                         <p className="text-sm text-text leading-relaxed">
                           {item.content}
                         </p>
@@ -323,10 +326,16 @@ const ServicesPage: React.FC = () => {
           </section>
         ))}
 
-      <BusinessNeeds bnData={bnData} />
-      <ComparisonRow comparisonData={comparisonData} />
-      <Faq faqData={faqData} />
-      <CallToAction ctaData={ctaData} />
+      <div data-reveal>
+        <BusinessNeeds bnData={bnData} />
+      </div>
+      <div data-reveal>
+        <ComparisonRow comparisonData={comparisonData} />
+      </div>
+      {/* <Faq faqData={faqData} /> */}
+      <div data-reveal>
+        <CallToAction ctaData={ctaData} />
+      </div>
     </Layout>
   );
 };

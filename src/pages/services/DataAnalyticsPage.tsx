@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import DynamicIcon from "@/helpers/DynamicIcon";
 import CallToAction from "@/layouts/components/CallToAction";
 import Faq from "@/layouts/components/Faq";
+import Logo3D from "@/layouts/components/Logo3D";
 import ProcessCard from "@/layouts/components/ProcessCard";
 import ShowcaseCard from "@/layouts/components/ShowcaseCard";
 import { ctaData, faqData } from "@/data/sections";
@@ -82,7 +83,7 @@ const DataAnalyticsPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-260 -z-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(147, 122, 255, 0.35) 0%, rgba(77, 54, 208, 0.14) 38%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 14%, transparent) 38%, transparent 70%)",
           }}
         ></div>
       </section>
@@ -111,6 +112,7 @@ const DataAnalyticsPage: React.FC = () => {
             <p className="subtitle">{service.shortDesc}</p>
           </div>
 
+          {/* Unique Telemetry Analytics Panel Cards */}
           <div
             data-reveal-stagger
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -119,7 +121,7 @@ const DataAnalyticsPage: React.FC = () => {
               const capMeta = [
                 { icon: "FaChartBar", accent: "#F59E0B" },
                 { icon: "FaDatabase", accent: "#38BDF8" },
-                { icon: "FaGears", accent: "#937AFF" },
+                { icon: "FaGears", accent: "#A855F7" },
                 { icon: "FaChartLine", accent: "#34D399" },
                 { icon: "FaShieldHalved", accent: "#F472B6" },
                 { icon: "FaTableColumns", accent: "#22D3EE" },
@@ -128,30 +130,12 @@ const DataAnalyticsPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative rounded-3xl border border-white/12 bg-linear-to-b from-light/90 via-body/95 to-primary/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_22px_55px_-18px_rgba(147,122,255,0.42)] overflow-hidden"
+                  className="group relative rounded-xl border border-white/12 bg-body/90 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/55 overflow-hidden"
                 >
-                  <div
-                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${capMeta.accent}, transparent)`,
-                    }}
-                  />
-
-                  <div className="flex items-start justify-between gap-3 mb-5">
-                    <div
-                      className="size-12 rounded-2xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
-                      style={{
-                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 16%, transparent)`,
-                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 42%, transparent)`,
-                        color: capMeta.accent,
-                      }}
-                    >
-                      <DynamicIcon icon={capMeta.icon} className="text-xl" />
-                    </div>
-
-                    <div className="flex items-center gap-2">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider"
                         style={{
                           backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
                           border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
@@ -160,18 +144,44 @@ const DataAnalyticsPage: React.FC = () => {
                       >
                         {cap.tag}
                       </span>
-                      <span className="text-xs font-bold text-white/30">
-                        0{idx + 1}
-                      </span>
+                      <div
+                        className="size-10 rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${capMeta.accent} 16%, transparent)`,
+                          border: `1px solid color-mix(in srgb, ${capMeta.accent} 40%, transparent)`,
+                          color: capMeta.accent,
+                        }}
+                      >
+                        <DynamicIcon icon={capMeta.icon} className="text-lg" />
+                      </div>
                     </div>
+
+                    <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
+                      {cap.title}
+                    </h3>
+                    <p className="text-sm text-text-light/80 leading-relaxed mb-5">
+                      {cap.desc}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
-                    {cap.title}
-                  </h3>
-                  <p className="text-sm text-text-light/80 leading-relaxed">
-                    {cap.desc}
-                  </p>
+                  {/* Bottom Telemetry Equalizer Bars + Index */}
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                    <div className="flex items-end gap-1 h-4" aria-hidden="true">
+                      {[45, 75, 55, 95, 65].map((pct, bIdx) => (
+                        <span
+                          key={bIdx}
+                          className="w-1.5 rounded-t-sm transition-all duration-300 group-hover:opacity-100 opacity-65"
+                          style={{
+                            height: `${pct}%`,
+                            backgroundColor: capMeta.accent,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-xs font-mono font-bold text-white/35">
+                      KPI 0{idx + 1}
+                    </span>
+                  </div>
                 </div>
               );
             })}
@@ -184,83 +194,51 @@ const DataAnalyticsPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Data Ecosystem
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Warehouses, ETL &{" "}
-              <span className="bg-linear-to-r from-primary via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                BI Platforms
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Warehouses, ETL &amp; <strong>BI Platforms</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
-          <div data-reveal-stagger className="space-y-8 max-w-4xl mx-auto">
-            {[
-              {
-                label: "Cloud Warehouses",
-                accent: "#38BDF8",
-                items: service.techStack.slice(0, 3),
-              },
-              {
-                label: "Pipelines & Telemetry",
-                accent: "#34D399",
-                items: service.techStack.slice(3, 6),
-              },
-            ].map((row, rIdx) => (
-              <div
-                key={rIdx}
-                className="flex flex-col items-center text-center gap-6 py-6 border-b border-white/10 last:border-b-0"
-              >
-                <div className="flex items-center justify-center gap-4 w-full max-w-md">
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
-                  <div className="inline-flex items-center gap-2.5">
-                    <span
-                      className="text-xs font-bold font-mono"
-                      style={{ color: row.accent }}
-                    >
-                      0{rIdx + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-white">
-                      {row.label}
-                    </span>
-                  </div>
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(270deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
-                </div>
+          {/* Unique Single-Row Data Flow Bar (Ingest & Store -> Transform & Visualize) */}
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center justify-between gap-4 mb-8 text-xs font-mono uppercase tracking-widest text-white/60">
+              <span className="inline-flex items-center gap-2">
+                <span className="size-2 rounded-full bg-[#38BDF8]" />
+                01 Ingest &amp; Store
+              </span>
+              <span className="hidden sm:block h-px flex-1 bg-linear-to-r from-[#38BDF8]/60 via-primary/60 to-[#34D399]/60" />
+              <span className="inline-flex items-center gap-2">
+                02 Transform &amp; Visualize
+                <span className="size-2 rounded-full bg-[#34D399]" />
+              </span>
+            </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-                  {row.items.map((tech, tIdx) => (
-                    <div
-                      key={tIdx}
-                      style={{ animationDelay: `${(rIdx * 3 + tIdx) * 0.2}s` }}
-                      className="group flex flex-col items-center gap-2 animate-float-icon will-change-transform transition-transform duration-300 hover:scale-110"
-                    >
-                      <DynamicIcon
-                        icon={tech.icon}
-                        className={`text-4xl sm:text-[42px] ${tech.color}`}
-                      />
-                      <span className="text-xs font-medium text-text-light/80 group-hover:text-white transition-colors">
-                        {tech.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+            <div className="relative py-2">
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute left-10 right-10 top-9 h-0.5 bg-linear-to-r from-[#38BDF8]/40 via-primary/50 to-[#34D399]/40 z-0"
+              />
+              <div
+                data-reveal-stagger
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 place-items-center relative z-10"
+              >
+                {service.techStack.map((tech, idx) => (
+                  <Logo3D
+                    key={idx}
+                    name={tech.name}
+                    icon={tech.icon}
+                    color={tech.color}
+                    delay={idx * 0.25}
+                  />
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -270,19 +248,15 @@ const DataAnalyticsPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Data Lifecycle
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Single Source of{" "}
-              <span className="bg-linear-to-r from-primary via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                Analytics Truth
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Single Source of <strong>Analytics Truth</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
           <div data-reveal-stagger className="grid md:grid-cols-3 gap-6">
@@ -298,9 +272,9 @@ const DataAnalyticsPage: React.FC = () => {
         </div>
       </section>
 
-      <div data-reveal>
+      {/* <div data-reveal>
         <Faq faqData={faqData} />
-      </div>
+      </div> */}
       <CallToAction ctaData={ctaData} />
     </Layout>
   );

@@ -67,7 +67,7 @@ const AboutPage: React.FC = () => {
                   className="pointer-events-none absolute inset-0 rounded-full"
                   style={{
                     background:
-                      "radial-gradient(circle, rgba(147, 122, 255, 0.24) 0%, rgba(77, 54, 208, 0.08) 45%, transparent 72%)",
+                      "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 24%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 8%, transparent) 45%, transparent 72%)",
                   }}
                 />
 
@@ -76,7 +76,7 @@ const AboutPage: React.FC = () => {
                   className="absolute inset-2 rounded-full border border-dashed border-primary/35 animate-spin"
                   style={{ animationDuration: "38s" }}
                 >
-                  <span className="size-3 rounded-full bg-primary absolute -top-1.5 left-1/2 -translate-x-1/2 shadow-[0_0_14px_rgba(147,122,255,0.95)]" />
+                  <span className="size-3 rounded-full bg-primary absolute -top-1.5 left-1/2 -translate-x-1/2 shadow-[0_0_14px_color-mix(in_srgb,var(--color-primary)_95%,transparent)]" />
                   <span className="size-2.5 rounded-full bg-emerald-400 absolute -bottom-1 left-1/2 -translate-x-1/2 shadow-[0_0_12px_rgba(52,211,153,0.85)]" />
                 </div>
 
@@ -92,7 +92,7 @@ const AboutPage: React.FC = () => {
                 </div>
 
                 {/* Centerpiece Avenza Logo Medallion */}
-                <div className="relative z-10 size-60 sm:size-72 lg:size-80 rounded-full border border-white/15 bg-linear-to-br from-light/90 via-body/95 to-primary/20 shadow-[0_24px_70px_-15px_rgba(147,122,255,0.5)] flex flex-col items-center justify-center text-center p-7 sm:p-9">
+                <div className="relative z-10 size-60 sm:size-72 lg:size-80 rounded-full border border-white/15 bg-linear-to-br from-light/90 via-body/95 to-primary/20 shadow-[0_24px_70px_-15px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] flex flex-col items-center justify-center text-center p-7 sm:p-9">
                   <svg
                     viewBox="0 0 40 40"
                     fill="none"
@@ -109,7 +109,7 @@ const AboutPage: React.FC = () => {
                         gradientUnits="userSpaceOnUse"
                       >
                         <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="100%" stopColor="#937AFF" />
+                        <stop offset="100%" stopColor="var(--color-primary)" />
                       </linearGradient>
                       <linearGradient
                         id="aboutAvenzaOrbit2"
@@ -119,8 +119,8 @@ const AboutPage: React.FC = () => {
                         y2="32"
                         gradientUnits="userSpaceOnUse"
                       >
-                        <stop offset="0%" stopColor="#937AFF" />
-                        <stop offset="100%" stopColor="#4D36D0" />
+                        <stop offset="0%" stopColor="var(--color-primary)" />
+                        <stop offset="100%" stopColor="var(--color-primary-light)" />
                       </linearGradient>
                     </defs>
                     <ellipse

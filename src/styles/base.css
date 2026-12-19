@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  @apply bg-body text-base  font-primary font-normal leading-relaxed text-text antialiased;
+  @apply bg-body text-base font-primary font-normal leading-relaxed text-text antialiased;
 }
 
 h1,
@@ -54,9 +54,10 @@ code {
   @apply after:border-none;
 }
 
-blockquote > p {
+blockquote>p {
   @apply my-0!;
 }
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -77,15 +78,19 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }

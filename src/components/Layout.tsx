@@ -50,7 +50,7 @@ const Layout: React.FC<LayoutProps> = ({ title, children }) => {
     );
     staggerGroups.forEach((group) => {
       Array.from(group.children).forEach((child, idx) => {
-        (child as HTMLElement).style.transitionDelay = `${idx * 75}ms`;
+        (child as HTMLElement).style.transitionDelay = `${idx * 90}ms`;
       });
     });
 
@@ -63,14 +63,18 @@ const Layout: React.FC<LayoutProps> = ({ title, children }) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-          } else {
+          } else if (
+            entry.boundingClientRect.top > window.innerHeight + 40 ||
+            entry.boundingClientRect.bottom < -40
+          ) {
+            // Only reset once completely outside the viewport to prevent edge shivering/blinking
             entry.target.classList.remove("is-visible");
           }
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px -24px 0px",
       }
     );
 
@@ -94,7 +98,7 @@ const Layout: React.FC<LayoutProps> = ({ title, children }) => {
   return (
     <>
       <Header pathname={pathname} />
-      <main id="main-content" className="overflow-x-hidden md:overflow-x-auto">
+      <main id="main-content" className="overflow-x-clip">
         {children}
       </main>
       <Footer />

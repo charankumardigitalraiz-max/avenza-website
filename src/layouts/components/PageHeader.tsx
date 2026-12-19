@@ -7,15 +7,17 @@ interface PageHeaderProps {
 
 const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle = "" }) => {
   return (
-    <section className="section-ph pb-28 mb-0 overflow-hidden">
+    <section className="section-ph pt-24! sm:pt-26! lg:pt-28! pb-8! lg:pb-10! mb-0 overflow-hidden">
       <div className="container">
         <div className="lg:max-w-3xl mx-auto text-center">
           <h1
-            className="hasHighlight mb-6"
+            data-reveal-hero
+            className="hasHighlight mb-3"
             dangerouslySetInnerHTML={{ __html: title }}
           />
           <p
-            className="mb-5 text-lg"
+            data-reveal-hero
+            className="mb-0 text-base sm:text-lg text-text-light/85"
             dangerouslySetInnerHTML={{ __html: subtitle }}
           />
           <div className="absolute inset-0 h-full w-full overflow-hidden -z-10">

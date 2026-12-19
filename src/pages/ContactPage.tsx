@@ -59,12 +59,12 @@ const ContactPage: React.FC = () => {
         subtitle={contactData.page_header!.subtitle}
       />
 
-      <section className="section pt-0">
+      <section className="section pt-4! pb-14! lg:pb-18!">
         <div className="container">
-          <div className="row g-7 max-lg:gap-5">
-            {/* Left Column - Contact Cards */}
-            <div className="col-12 lg:col-5">
-              <div className="flex flex-col gap-5">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column - Contact Cards & SLA Strip */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div data-reveal-stagger className="flex flex-col gap-4">
                 {contactData.contact_info?.enable &&
                   contactData.contact_info.items.map((item, idx) => {
                     const href =
@@ -75,135 +75,194 @@ const ContactPage: React.FC = () => {
                           ? `tel:${item.detail}`
                           : undefined);
 
+                    const cardBody = (
+                      <>
+                        <div className="flex items-center gap-4 min-w-0">
+                          <div className="size-12 rounded-xl bg-primary/15 border border-primary/35 text-primary grid place-items-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+                            <DynamicIcon
+                              icon={item.icon ?? "FaEnvelope"}
+                              className="text-xl"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="font-secondary font-bold text-lg text-white group-hover:text-primary transition-colors leading-snug">
+                              {item.title}
+                            </h3>
+                            <p className="text-sm sm:text-base text-text-light/80 truncate mt-0.5">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="size-8 rounded-full bg-white/5 border border-white/12 group-hover:bg-primary group-hover:border-primary text-white grid place-items-center shrink-0 transition-all duration-300">
+                          <DynamicIcon
+                            icon="FaArrowRight"
+                            className="text-[11px] transition-transform duration-300 group-hover:translate-x-0.5"
+                          />
+                        </span>
+                      </>
+                    );
+
+                    const cardClass =
+                      "group flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl border border-white/12 bg-linear-to-br from-light/85 via-body/95 to-primary/10 hover:border-primary/55 transition-all duration-300 hover:-translate-y-1 cursor-pointer";
+
                     if (item.type === "calendar") {
                       return (
                         <div
                           key={idx}
-                          className="flex flex-col gap-5 p-7 md:p-8 bg-white/5 rounded-2xl cursor-pointer hover:bg-white/10 transition-all duration-300 ring-1 ring-white/10 hover:ring-primary/50 group hover:scale-[1.02]"
+                          className={cardClass}
                           data-ghl-trigger="true"
                         >
-                          <div className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                            <DynamicIcon
-                              icon={item.icon ?? ""}
-                              className="w-10 h-10 text-white"
-                            />
-                          </div>
-                          <div className="flex flex-col gap-3">
-                            <h3 className="font-secondary font-bold text-2xl text-white">
-                              {item.title}
-                            </h3>
-                            <p className="text-text text-lg">{item.detail}</p>
-                          </div>
+                          {cardBody}
                         </div>
                       );
                     }
 
                     return (
-                      <a
-                        key={idx}
-                        href={href}
-                        className="flex flex-col gap-5 p-7 md:p-8 bg-white/5 rounded-2xl cursor-pointer hover:bg-white/10 transition-all duration-300 ring-1 ring-white/10 hover:ring-primary/50 group hover:scale-[1.02]"
-                      >
-                        <div className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                          <DynamicIcon
-                            icon={item.icon ?? ""}
-                            className="w-10 h-10 text-white"
-                          />
-                        </div>
-                        <div className="flex flex-col gap-3">
-                          <h3 className="font-secondary font-bold text-2xl text-white">
-                            {item.title}
-                          </h3>
-                          <p className="text-text text-lg">{item.detail}</p>
-                        </div>
+                      <a key={idx} href={href} className={cardClass}>
+                        {cardBody}
                       </a>
                     );
                   })}
               </div>
+
+              {/* Direct Response & SLA Card */}
+              <div
+                data-reveal
+                className="rounded-2xl border border-white/10 bg-body/80 p-5 sm:p-6 space-y-3"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                  <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Enterprise Response SLA
+                </div>
+                <p className="text-xs sm:text-sm text-text-light/80 leading-relaxed">
+                  Every inquiry is routed directly to our senior solutions
+                  architects with NDA protection from day one.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1 text-xs text-white/75">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    &lt; 4 hrs response
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-sky-400" />
+                    India &amp; Global Delivery
+                  </span>
+                </div>
+              </div>
             </div>
 
-            {/* Right Column - Contact Form */}
-            <div className="col-12 lg:col-7">
-              <div className="p-8 md:p-10 bg-white/5 rounded-2xl">
+            {/* Right Column - Modern Inquiry Form */}
+            <div data-reveal className="lg:col-span-7">
+              <div className="relative rounded-2xl border border-white/12 bg-linear-to-b from-light/85 via-body/95 to-primary/10 p-5 sm:p-6 lg:p-7 overflow-hidden shadow-[0_24px_70px_-22px_color-mix(in_srgb,var(--color-primary)_25%,transparent)]">
+                {/* Top luminous hairline */}
+                <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-linear-to-r from-transparent via-primary/80 to-transparent" />
+
+                <div className="mb-4">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary mb-1">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    Project Inquiry
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-bold font-secondary text-white">
+                    Tell Us About Your Project
+                  </h2>
+                  <p className="text-xs sm:text-sm text-text-light/75 mt-0.5">
+                    Share your goals or timeline and we&apos;ll prepare a tailored roadmap.
+                  </p>
+                </div>
+
                 <form
                   id="contact-form"
                   noValidate
                   onSubmit={handleSubmit}
-                  className="flex flex-col gap-10"
+                  className="flex flex-col gap-6"
                 >
-                  <div className="flex flex-col gap-5">
-                    <div className="relative">
+                  <div className="grid sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
+                        Full Name
+                      </label>
                       <input
                         type="text"
                         name="name"
-                        placeholder="Name"
+                        placeholder="John Doe"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        className="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
                       />
                     </div>
-                    <div className="relative">
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="Email Address"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        className="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
-                      />
-                    </div>
-                    <div className="relative">
+
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
+                        Phone Number
+                      </label>
                       <input
                         type="tel"
                         name="phone"
-                        placeholder="Phone number"
+                        placeholder="+91 98765 43210"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         required
-                        className="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
                       />
                     </div>
-                    <div className="relative">
-                      <textarea
-                        name="message"
-                        placeholder="Write your message..."
-                        rows={4}
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        required
-                        className="w-full rounded-[20px] bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors resize-none"
-                      ></textarea>
-                    </div>
                   </div>
-                  <div className="flex flex-col gap-6">
-                    {status === "success" && (
-                      <div
-                        id="form-success"
-                        className="rounded-2xl bg-green-500/10 border border-green-500/30 px-6 py-4 text-green-400 text-base"
-                      >
-                        ✅ Message sent! We'll be in touch shortly.
-                      </div>
-                    )}
-                    {status === "error" && (
-                      <div
-                        id="form-error"
-                        className="rounded-2xl bg-red-500/10 border border-red-500/30 px-6 py-4 text-red-400 text-base"
-                      >
-                        ⚠️ <span id="form-error-text">{errorMsg}</span>
-                      </div>
-                    )}
 
-                    <button
-                      type="submit"
-                      id="contact-submit"
-                      disabled={loading}
-                      className="btn btn-primary w-full py-4 text-lg font-medium transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      <span>{loading ? "Sending…" : "Send Message"}</span>
-                    </button>
+                  <div>
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
+                      Work Email
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="name@company.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
+                    />
                   </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
+                      Project Details
+                    </label>
+                    <textarea
+                      name="message"
+                      placeholder="Tell us about your web, mobile, cloud, SAP, or AI goals..."
+                      rows={3}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      required
+                      className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all resize-none"
+                    ></textarea>
+                  </div>
+
+                  {status === "success" && (
+                    <div
+                      id="form-success"
+                      className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-emerald-300 text-sm"
+                    >
+                      ✅ Message sent! We&apos;ll be in touch shortly.
+                    </div>
+                  )}
+                  {status === "error" && (
+                    <div
+                      id="form-error"
+                      className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-red-300 text-sm"
+                    >
+                      ⚠️ <span id="form-error-text">{errorMsg}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    id="contact-submit"
+                    disabled={loading}
+                    className="btn btn-primary w-full py-3 text-sm sm:text-base font-semibold transition-opacity disabled:opacity-60 disabled:cursor-not-allowed mt-0.5"
+                  >
+                    <span>{loading ? "Sending…" : "Send Message"}</span>
+                  </button>
                 </form>
               </div>
             </div>
@@ -211,8 +270,12 @@ const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <Faq faqData={faqData} />
-      <CallToAction ctaData={ctaData} />
+      <div data-reveal>
+        <Faq faqData={faqData} />
+      </div>
+      {/* <div data-reveal>
+        <CallToAction ctaData={ctaData} />
+      </div> */}
 
       {calendarItem && <GHLMeeting schedulerUrl={calendarItem.link} />}
     </Layout>

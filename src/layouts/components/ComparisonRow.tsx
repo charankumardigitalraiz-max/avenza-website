@@ -1,5 +1,5 @@
 import React from "react";
-import ImageMod from "@/layouts/components/ImageMod";
+import Logo3D from "@/layouts/components/Logo3D";
 import type { ComparisonRowSection } from "@/types";
 
 interface ComparisonRowProps {
@@ -20,56 +20,38 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({ comparisonData }) => {
             />
           </div>
           <div className="section-content">
-            {/* Mobile & Tablet: Vertical stack (rounded & centered) */}
-            <div className="flex flex-col gap-y-4 lg:hidden">
-              {comparisonData.items.map(({ title, outcome, price, images }, idx) => (
+            {/* Mobile & Tablet: Highlighted direct heading + larger 3D ball logos (no background card) */}
+            <div className="flex flex-col gap-y-10 lg:hidden">
+              {comparisonData.items.map(({ title, images }, idx) => (
                 <div
                   key={`mob-${idx}`}
-                  className="rounded-[36px] border border-white/15 bg-light/80 p-7 flex flex-col items-center text-center justify-between gap-y-6"
+                  className="flex flex-col items-center text-center gap-y-5 pb-8 border-b border-white/10 last:border-b-0 last:pb-0"
                 >
-                  <div className="flex items-center justify-center gap-x-3">
-                    <span className="size-3 rounded-full bg-primary shrink-0" />
-                    <span className="font-bold text-white text-xl sm:text-2xl leading-snug">
+                  <div className="flex flex-col items-center gap-y-2">
+                    <div className="flex items-center justify-center gap-2.5">
+                      <span className="h-px w-8 bg-linear-to-r from-transparent to-primary/70" />
+                      <span className="text-xs font-mono font-bold tracking-[0.2em] text-primary">
+                        0{idx + 1}
+                      </span>
+                      <span className="h-px w-8 bg-linear-to-l from-transparent to-primary/70" />
+                    </div>
+                    <h3 className="font-bold text-white text-2xl sm:text-3xl leading-tight tracking-tight">
                       {title}
-                    </span>
+                    </h3>
                   </div>
 
-                  <div className="flex items-center justify-center flex-wrap gap-5">
+                  <div className="flex items-center justify-center flex-wrap gap-5 sm:gap-6">
                     {images?.slice(0, 5).map((src: string, imgIdx: number) => (
-                      <ImageMod
+                      <Logo3D
                         key={imgIdx}
-                        src={src}
-                        alt={`${title} icon`}
-                        className="max-h-12 max-w-12 sm:max-h-14 sm:max-w-14 object-contain"
+                        name={`${title} icon`}
+                        img={src}
+                        size="lg"
+                        hideLabel
+                        interactiveOnly
                       />
                     ))}
                   </div>
-
-                  {/* <div className="bg-primary/15 border border-primary/35 px-5 py-2.5 rounded-full inline-flex items-center justify-center gap-x-2.5">
-                    <svg
-                      className="size-5 text-primary shrink-0"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <circle
-                        cx="10"
-                        cy="10"
-                        r="9"
-                        fill="var(--color-primary)"
-                      />
-                      <path
-                        d="M6.5 10.2L8.8 12.5L13.8 7.5"
-                        stroke="white"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="font-semibold text-white text-base sm:text-lg">
-                      {outcome ?? price}
-                    </span>
-                  </div> */}
                 </div>
               ))}
             </div>
@@ -87,14 +69,16 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({ comparisonData }) => {
                       </span>
                     </div>
 
-                    {/* Center: Tech icons (no background box) */}
-                    <div className="flex items-center justify-start gap-5 min-w-64 relative z-10">
+                    {/* Center: 3D Ball Tech Icons (rotate on hover / touch / drag) */}
+                    <div className="flex items-center justify-start gap-4 min-w-64 relative z-10">
                       {images?.slice(0, 5).map((src: string, imgIdx: number) => (
-                        <ImageMod
+                        <Logo3D
                           key={imgIdx}
-                          src={src}
-                          alt={`${title} icon`}
-                          className="max-h-12 max-w-12 object-contain transition-transform duration-300 group-hover:scale-110"
+                          name={`${title} icon`}
+                          img={src}
+                          size="sm"
+                          hideLabel
+                          interactiveOnly
                         />
                       ))}
                     </div>

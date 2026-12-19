@@ -13,14 +13,14 @@
 <line opacity="0.2" x1="280.5" y1="169.5" x2="488.5" y2="169.5" stroke="#B4B6C4" stroke-linecap="round"/>
 <line opacity="0.2" x1="280.5" y1="141.5" x2="488.5" y2="141.5" stroke="#B4B6C4" stroke-linecap="round"/>
 <line opacity="0.2" x1="280.5" y1="253.5" x2="488.5" y2="253.5" stroke="#B4B6C4" stroke-linecap="round"/>
-<rect x="281" y="175" width="16" height="78" fill="#937AFF"/>
-<rect x="409" y="156" width="16" height="97" fill="#937AFF"/>
-<rect x="345" y="198" width="16" height="55" fill="#937AFF"/>
-<rect x="473" y="180" width="16" height="73" fill="#937AFF"/>
+<rect x="281" y="175" width="16" height="78" fill="#38BDF8"/>
+<rect x="409" y="156" width="16" height="97" fill="#38BDF8"/>
+<rect x="345" y="198" width="16" height="55" fill="#38BDF8"/>
+<rect x="473" y="180" width="16" height="73" fill="#38BDF8"/>
 <rect x="377" y="186" width="16" height="67" fill="#E5E5E5"/>
 <rect x="313" y="200" width="16" height="53" fill="#E5E5E5"/>
 <rect x="441" y="167" width="16" height="86" fill="#E5E5E5"/>
-<path d="M281.5 171.5C293.631 140.081 305.142 200 320.5 200C333.855 200 338.48 176.549 350.5 176.549C358.513 176.549 364.02 186.589 373 186.5C381.98 186.41 378 170 393.5 185C408.377 199.397 404.314 139.021 417.002 139.021C427.018 139.021 423.011 164.267 438.37 164.267C450.389 164.267 452.393 145.845 463.077 145.845C475.764 145.845 467.083 176.549 486.448 176.549" stroke="#937AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.5 171.5C293.631 140.081 305.142 200 320.5 200C333.855 200 338.48 176.549 350.5 176.549C358.513 176.549 364.02 186.589 373 186.5C381.98 186.41 378 170 393.5 185C408.377 199.397 404.314 139.021 417.002 139.021C427.018 139.021 423.011 164.267 438.37 164.267C450.389 164.267 452.393 145.845 463.077 145.845C475.764 145.845 467.083 176.549 486.448 176.549" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <g filter="url(#filter1_d_110_26516)">
 <rect x="38" y="328" width="388" height="150" rx="6" fill="white" fill-opacity="0.06"/>
 </g>

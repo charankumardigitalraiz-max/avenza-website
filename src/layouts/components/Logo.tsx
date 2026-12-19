@@ -33,7 +33,7 @@ const Logo: React.FC<LogoProps> = () => {
             gradientUnits="userSpaceOnUse"
           >
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#937AFF" />
+            <stop offset="100%" stopColor="#38BDF8" />
           </linearGradient>
           <linearGradient
             id="avenzaOrbit2"
@@ -43,8 +43,8 @@ const Logo: React.FC<LogoProps> = () => {
             y2="32"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#937AFF" />
-            <stop offset="100%" stopColor="#4D36D0" />
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#0284C7" />
           </linearGradient>
         </defs>
         {/* Intersecting elliptical orbits */}
@@ -68,8 +68,8 @@ const Logo: React.FC<LogoProps> = () => {
         />
         {/* Core quantum node + satellite dots */}
         <circle cx="20" cy="20" r="3.6" fill="white" />
-        <circle cx="32.5" cy="11.5" r="2.1" fill="#937AFF" />
-        <circle cx="7.5" cy="28.5" r="2.1" fill="#937AFF" />
+        <circle cx="32.5" cy="11.5" r="2.1" fill="#38BDF8" />
+        <circle cx="7.5" cy="28.5" r="2.1" fill="#38BDF8" />
       </svg>
 
       {/* Clean bespoke wordmark */}
@@ -80,7 +80,7 @@ const Logo: React.FC<LogoProps> = () => {
           </span>
           <span className="size-2 rounded-full bg-primary inline-block mb-0.5" />
         </span>
-        <span className="text-[10px] font-medium tracking-[0.14em] text-text-dark uppercase mt-1 hidden sm:inline">
+        <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-primary uppercase mt-1">
           Innovative Solutions
         </span>
       </span>

@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import DynamicIcon from "@/helpers/DynamicIcon";
 import CallToAction from "@/layouts/components/CallToAction";
 import Faq from "@/layouts/components/Faq";
+import Logo3D from "@/layouts/components/Logo3D";
 import ProcessCard from "@/layouts/components/ProcessCard";
 import { ctaData, faqData } from "@/data/sections";
 import { servicesDirectory } from "@/data/services";
@@ -87,7 +88,7 @@ const CybersecurityPage: React.FC = () => {
                   clipPath:
                     "polygon(26px 0%, 100% 0%, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0% 100%, 0% 26px)",
                   background:
-                    "linear-gradient(135deg, rgba(52, 211, 153, 0.65) 0%, rgba(147, 122, 255, 0.45) 55%, rgba(56, 189, 248, 0.5) 100%)",
+                    "linear-gradient(135deg, rgba(52, 211, 153, 0.65) 0%, color-mix(in srgb, var(--color-primary) 45%, transparent) 55%, rgba(56, 189, 248, 0.5) 100%)",
                 }}
               >
                 <div
@@ -146,7 +147,7 @@ const CybersecurityPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-260 -z-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(147, 122, 255, 0.35) 0%, rgba(77, 54, 208, 0.14) 38%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 14%, transparent) 38%, transparent 70%)",
           }}
         ></div>
       </section>
@@ -175,6 +176,7 @@ const CybersecurityPage: React.FC = () => {
             <p className="subtitle">{service.shortDesc}</p>
           </div>
 
+          {/* Unique Zero-Trust Clearance Cards with Header Bar & Double-Ring Icon */}
           <div
             data-reveal-stagger
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -183,8 +185,8 @@ const CybersecurityPage: React.FC = () => {
               const capMeta = [
                 { icon: "FaBug", accent: "#FB7185" },
                 { icon: "FaLock", accent: "#34D399" },
-                { icon: "FaShieldHalved", accent: "#937AFF" },
-                { icon: "FaUserShield", accent: "#38BDF8" },
+                { icon: "FaShieldHalved", accent: "#38BDF8" },
+                { icon: "FaUserShield", accent: "#A855F7" },
                 { icon: "FaKey", accent: "#F59E0B" },
                 { icon: "FaEye", accent: "#22D3EE" },
               ][idx % 6];
@@ -192,50 +194,45 @@ const CybersecurityPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative rounded-3xl border border-white/12 bg-linear-to-b from-light/90 via-body/95 to-primary/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_22px_55px_-18px_rgba(147,122,255,0.42)] overflow-hidden"
+                  className="group relative rounded-2xl border border-white/12 bg-body/90 transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-400/50 overflow-hidden"
                 >
-                  <div
-                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${capMeta.accent}, transparent)`,
-                    }}
-                  />
+                  {/* Top Clearance Strip */}
+                  <div className="flex items-center justify-between px-6 py-3 bg-white/[0.03] border-b border-white/10">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-white/60">
+                      <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      LAYER 0{idx + 1}
+                    </span>
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
+                        color: capMeta.accent,
+                      }}
+                    >
+                      {cap.tag}
+                    </span>
+                  </div>
 
-                  <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="p-6 sm:p-7">
                     <div
-                      className="size-12 rounded-2xl grid place-items-center transition-transform duration-300 group-hover:scale-110"
+                      className="size-12 rounded-full grid place-items-center mb-5 ring-1 ring-offset-2 ring-offset-body transition-transform duration-300 group-hover:scale-110"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${capMeta.accent} 16%, transparent)`,
-                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 42%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${capMeta.accent} 45%, transparent)`,
                         color: capMeta.accent,
                       }}
                     >
                       <DynamicIcon icon={capMeta.icon} className="text-xl" />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
-                        style={{
-                          backgroundColor: `color-mix(in srgb, ${capMeta.accent} 14%, transparent)`,
-                          border: `1px solid color-mix(in srgb, ${capMeta.accent} 35%, transparent)`,
-                          color: capMeta.accent,
-                        }}
-                      >
-                        {cap.tag}
-                      </span>
-                      <span className="text-xs font-bold text-white/30">
-                        0{idx + 1}
-                      </span>
-                    </div>
+                    <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-emerald-300 transition-colors">
+                      {cap.title}
+                    </h3>
+                    <p className="text-sm text-text-light/80 leading-relaxed">
+                      {cap.desc}
+                    </p>
                   </div>
-
-                  <h3 className="text-lg font-bold font-secondary text-white mb-2 group-hover:text-primary transition-colors">
-                    {cap.title}
-                  </h3>
-                  <p className="text-sm text-text-light/80 leading-relaxed">
-                    {cap.desc}
-                  </p>
                 </div>
               );
             })}
@@ -248,79 +245,59 @@ const CybersecurityPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Defense Stack
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Security &{" "}
-              <span className="bg-linear-to-r from-primary via-emerald-400 to-sky-400 bg-clip-text text-transparent">
-                Compliance Tooling
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Security &amp; <strong>Compliance Tooling</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
-          <div data-reveal-stagger className="space-y-8 max-w-4xl mx-auto">
+          {/* Unique Horizontal Defense Perimeter Bands with Logo3D */}
+          <div data-reveal-stagger className="space-y-5 max-w-5xl mx-auto">
             {[
               {
                 label: "Edge & Identity",
+                sub: "Zero-Trust perimeter, WAF & IAM governance",
                 accent: "#34D399",
                 items: service.techStack.slice(0, 3),
               },
               {
                 label: "VAPT & 24/7 SOC",
-                accent: "#937AFF",
+                sub: "Automated penetration testing & SIEM telemetry",
+                accent: "#38BDF8",
                 items: service.techStack.slice(3, 6),
               },
-            ].map((row, rIdx) => (
+            ].map((band, bIdx) => (
               <div
-                key={rIdx}
-                className="flex flex-col items-center text-center gap-6 py-6 border-b border-white/10 last:border-b-0"
+                key={bIdx}
+                className="rounded-2xl border border-white/12 bg-body/85 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
               >
-                <div className="flex items-center justify-center gap-4 w-full max-w-md">
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
-                  <div className="inline-flex items-center gap-2.5">
-                    <span
-                      className="text-xs font-bold font-mono"
-                      style={{ color: row.accent }}
-                    >
-                      0{rIdx + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-white">
-                      {row.label}
-                    </span>
+                <div className="text-center lg:text-left lg:max-w-xs">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest mb-1.5" style={{ color: band.accent }}>
+                    <span className="size-2 rounded-full" style={{ backgroundColor: band.accent }} />
+                    Zone 0{bIdx + 1}
                   </div>
-                  <span
-                    className="h-px flex-1"
-                    style={{
-                      background: `linear-gradient(270deg, transparent, color-mix(in srgb, ${row.accent} 55%, transparent))`,
-                    }}
-                  />
+                  <h3 className="text-xl font-bold font-secondary text-white mb-1">
+                    {band.label}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-text-dark">
+                    {band.sub}
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-                  {row.items.map((tech, tIdx) => (
-                    <div
+                <div className="grid grid-cols-3 gap-6 sm:gap-10 place-items-center">
+                  {band.items.map((tech, tIdx) => (
+                    <Logo3D
                       key={tIdx}
-                      style={{ animationDelay: `${(rIdx * 3 + tIdx) * 0.2}s` }}
-                      className="group flex flex-col items-center gap-2 animate-float-icon will-change-transform transition-transform duration-300 hover:scale-110"
-                    >
-                      <DynamicIcon
-                        icon={tech.icon}
-                        className={`text-4xl sm:text-[42px] ${tech.color}`}
-                      />
-                      <span className="text-xs font-medium text-text-light/80 group-hover:text-white transition-colors">
-                        {tech.name}
-                      </span>
-                    </div>
+                      name={tech.name}
+                      icon={tech.icon}
+                      color={tech.color}
+                      delay={(bIdx * 3 + tIdx) * 0.3}
+                    />
                   ))}
                 </div>
               </div>
@@ -334,19 +311,15 @@ const CybersecurityPage: React.FC = () => {
         <div className="container">
           <div
             data-reveal
-            className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3 mb-10"
+            className="section-intro centralize text-center gap-y-3! mb-10!"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/35 bg-primary/10 text-xs font-semibold uppercase tracking-widest text-primary">
               <span className="size-2 rounded-full bg-primary animate-pulse" />
               Audit Process
-            </span>
-            <h2 className="text-h3 sm:text-h2 font-bold text-white leading-tight">
-              Proactive{" "}
-              <span className="bg-linear-to-r from-primary via-emerald-400 to-sky-400 bg-clip-text text-transparent">
-                Threat Hardening
-              </span>
+            </div>
+            <h2 className="title hasHighlight mx-auto text-center">
+              Proactive <strong>Threat Hardening</strong>
             </h2>
-            <div className="w-20 h-1 rounded-full bg-linear-to-r from-transparent via-primary to-transparent mt-1" />
           </div>
 
           <div data-reveal-stagger className="grid md:grid-cols-3 gap-6">
@@ -362,9 +335,9 @@ const CybersecurityPage: React.FC = () => {
         </div>
       </section>
 
-      <div data-reveal>
+      {/* <div data-reveal>
         <Faq faqData={faqData} />
-      </div>
+      </div> */}
       <CallToAction ctaData={ctaData} />
     </Layout>
   );

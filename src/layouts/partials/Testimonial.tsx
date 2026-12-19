@@ -5,20 +5,19 @@ interface TestimonialProps {
   testimonialData: TestimonialSection;
 }
 
-const AUTO_ADVANCE_MS = 4500;
+const AUTO_ADVANCE_MS = 3000;
 
 const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
   const items = testimonialData?.testimonials ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (items.length <= 1 || isPaused) return;
+    if (items.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [items.length, isPaused]);
+  }, [items.length, activeIndex]);
 
   if (!testimonialData?.enable || items.length === 0) return null;
 
@@ -34,15 +33,13 @@ const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
     <section
       className="section py-12! xl:py-16! relative overflow-hidden"
       style={{ contain: "layout paint" }}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Ambient radial glow */}
       <div
         className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 w-[640px] h-[480px] rounded-full -z-10"
         style={{
           background:
-            "radial-gradient(circle, rgba(147, 122, 255, 0.2) 0%, rgba(77, 54, 208, 0.08) 48%, transparent 72%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 20%, transparent) 0%, color-mix(in srgb, var(--color-primary-light) 8%, transparent) 48%, transparent 72%)",
         }}
       />
 
@@ -87,7 +84,7 @@ const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
             </div>
 
             {/* Navigation Controls & Step Dots */}
-            {items.length > 1 && (
+            {/* {items.length > 1 && (
               <div className="flex items-center justify-center lg:justify-start gap-4">
                 <div className="flex items-center gap-2">
                   <button
@@ -132,30 +129,29 @@ const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
                   </button>
                 </div>
 
-                {/* Progress Dots */}
-                <div className="flex items-center gap-2">
-                  {items.map((_, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        aria-label={`Show testimonial ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${
-                          isActive
-                            ? "w-8 bg-primary shadow-[0_0_12px_rgba(147,122,255,0.8)]"
-                            : "w-2 bg-white/25 hover:bg-white/50"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+                
+            <div className="flex items-center gap-2">
+              {items.map((_, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show testimonial ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${isActive
+                        ? "w-8 bg-primary shadow-[0_0_12px_color-mix(in_srgb,var(--color-primary)_80%,transparent)]"
+                        : "w-2 bg-white/25 hover:bg-white/50"
+                      }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+            )} */}
           </div>
 
-          {/* Right Column: 3D Stacked Card Deck */}
+          {/* Right Column: Auto-Scrolling 3D Stacked Card Deck */}
           <div className="lg:col-span-7">
             <div className="relative min-h-[340px] sm:min-h-[320px] flex items-center">
               {items.map((item, idx) => {
@@ -194,11 +190,10 @@ const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
                       transition:
                         "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease",
                     }}
-                    className={`w-full rounded-3xl border p-6 sm:p-8 lg:p-9 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)] ${
-                      isFront
-                        ? "relative border-primary/50 bg-linear-to-br from-light via-body to-primary/15 shadow-[0_24px_80px_-20px_rgba(147,122,255,0.35)]"
-                        : "absolute inset-x-0 top-0 border-white/12 bg-light/90 cursor-pointer hover:border-primary/40"
-                    }`}
+                    className={`w-full rounded-3xl border p-6 sm:p-8 lg:p-9 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)] ${isFront
+                      ? "relative border-primary/50 bg-linear-to-br from-light via-body to-primary/15 shadow-[0_24px_80px_-20px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]"
+                      : "absolute inset-x-0 top-0 border-white/12 bg-light/90 cursor-pointer hover:border-primary/40"
+                      }`}
                   >
                     {/* Top luminous hairline on front card */}
                     {isFront && (
@@ -262,7 +257,7 @@ const Testimonial: React.FC<TestimonialProps> = ({ testimonialData }) => {
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 };
 
