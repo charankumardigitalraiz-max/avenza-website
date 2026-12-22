@@ -50,8 +50,8 @@ const PrivacyPolicyPage: React.FC = () => {
                   We may update this Privacy Policy periodically as our services
                   or applicable regulations evolve. For questions, please contact
                   us at{" "}
-                  <a href="mailto:contact@avenzainnovationsolutions.com">
-                    contact@avenzainnovationsolutions.com
+                  <a href="mailto:avenzainnovationsolutions@gmail.com">
+                    avenzainnovationsolutions@gmail.com
                   </a>
                   .
                 </p>

@@ -490,15 +490,15 @@ export const contactData: Contact = {
       {
         type: "email",
         title: "Email Us",
-        detail: "contact@avenzainnovationsolutions.com",
-        link: "mailto:contact@avenzainnovationsolutions.com",
+        detail: "avenzainnovationsolutions@gmail.com",
+        link: "mailto:avenzainnovationsolutions@gmail.com",
         icon: "FaEnvelope",
       },
       {
         type: "phone",
         title: "Call Us",
-        detail: "+1 (800) 555-0194",
-        link: "tel:+18005550194",
+        detail: "+91 8978928833",
+        link: "tel:+918978928833",
         icon: "FaPhone",
       },
       {

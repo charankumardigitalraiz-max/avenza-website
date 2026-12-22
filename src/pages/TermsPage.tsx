@@ -48,8 +48,8 @@ const TermsPage: React.FC = () => {
                 <p>
                   For questions regarding these Terms and Conditions, please
                   contact us at{" "}
-                  <a href="mailto:contact@avenzainnovationsolutions.com">
-                    contact@avenzainnovationsolutions.com
+                  <a href="mailto:avenzainnovationsolutions@gmail.com">
+                    avenzainnovationsolutions@gmail.com
                   </a>
                   .
                 </p>

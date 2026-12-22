@@ -8,11 +8,43 @@ import GHLMeeting from "@/layouts/partials/GHLMeeting";
 import { contactData } from "@/data/pages";
 import { ctaData, faqData } from "@/data/sections";
 
+type FieldName = "name" | "phone" | "email" | "message";
+type FieldErrors = Partial<Record<FieldName, string>>;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const validateField = (field: FieldName, value: string): string => {
+  const trimmed = value.trim();
+  switch (field) {
+    case "name":
+      if (!trimmed) return "Full name is required.";
+      if (trimmed.length < 2) return "Name must be at least 2 characters.";
+      return "";
+    case "phone": {
+      if (!trimmed) return "Phone number is required.";
+      const digits = trimmed.replace(/\D/g, "");
+      if (!/^[+\d\s\-()]+$/.test(trimmed) || digits.length < 10 || digits.length > 15) {
+        return "Enter a valid phone number (10–15 digits).";
+      }
+      return "";
+    }
+    case "email":
+      if (!trimmed) return "Work email is required.";
+      if (!EMAIL_REGEX.test(trimmed)) return "Enter a valid email address.";
+      return "";
+    case "message":
+      if (!trimmed) return "Project details are required.";
+      if (trimmed.length < 10) return "Please enter at least 10 characters.";
+      return "";
+  }
+};
+
 const ContactPage: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState(
@@ -23,30 +55,72 @@ const ContactPage: React.FC = () => {
     (i) => i.type === "calendar"
   );
 
+  const handleBlur = (field: FieldName, value: string) => {
+    const err = validateField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: err || undefined }));
+  };
+
+  const clearError = (field: FieldName) => {
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const validateAll = (): boolean => {
+    const nextErrors: FieldErrors = {};
+    const fields: Record<FieldName, string> = { name, phone, email, message };
+    (Object.keys(fields) as FieldName[]).forEach((field) => {
+      const err = validateField(field, fields[field]);
+      if (err) nextErrors[field] = err;
+    });
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("idle");
+
+    if (!validateAll()) {
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        }),
       });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.success) {
+      const contentType = res.headers.get("content-type") || "";
+      const json = contentType.includes("application/json")
+        ? await res.json().catch(() => ({}))
+        : null;
+
+      if (res.ok && json?.success) {
         setStatus("success");
         setName("");
         setEmail("");
         setPhone("");
         setMessage("");
+        setErrors({});
+      } else if (json === null) {
+        setStatus("error");
+        setErrorMsg(
+          "Mail server is unavailable. Start the Node mail server (`npm run mail`) to send emails."
+        );
       } else {
         setStatus("error");
         setErrorMsg(json.error ?? "Something went wrong. Please try again.");
       }
     } catch {
       setStatus("error");
-      setErrorMsg("Message received! Our team will reach out shortly.");
+      setErrorMsg("Network error — please check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -179,63 +253,111 @@ const ContactPage: React.FC = () => {
                   <div className="grid sm:grid-cols-2 gap-3.5">
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
-                        Full Name
+                        Full Name <span className="text-red-400">*</span>
                       </label>
                       <input
                         type="text"
                         name="name"
                         placeholder="John Doe"
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          clearError("name");
+                        }}
+                        onBlur={() => handleBlur("name", name)}
                         required
-                        className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
+                        aria-invalid={Boolean(errors.name)}
+                        className={`w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border text-sm text-white placeholder:text-white/45 focus:bg-white/[0.1] focus:ring-2 focus:outline-none transition-all ${
+                          errors.name
+                            ? "border-red-400/80 focus:border-red-400 focus:ring-red-400/25"
+                            : "border-white/25 hover:border-white/40 focus:border-primary focus:ring-primary/25"
+                        }`}
                       />
+                      {errors.name && (
+                        <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>
+                      )}
                     </div>
 
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
-                        Phone Number
+                        Phone Number <span className="text-red-400">*</span>
                       </label>
                       <input
                         type="tel"
                         name="phone"
                         placeholder="+91 98765 43210"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          clearError("phone");
+                        }}
+                        onBlur={() => handleBlur("phone", phone)}
                         required
-                        className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
+                        aria-invalid={Boolean(errors.phone)}
+                        className={`w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border text-sm text-white placeholder:text-white/45 focus:bg-white/[0.1] focus:ring-2 focus:outline-none transition-all ${
+                          errors.phone
+                            ? "border-red-400/80 focus:border-red-400 focus:ring-red-400/25"
+                            : "border-white/25 hover:border-white/40 focus:border-primary focus:ring-primary/25"
+                        }`}
                       />
+                      {errors.phone && (
+                        <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
+                      )}
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
-                      Work Email
+                      Work Email <span className="text-red-400">*</span>
                     </label>
                     <input
                       type="email"
                       name="email"
                       placeholder="name@company.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearError("email");
+                      }}
+                      onBlur={() => handleBlur("email", email)}
                       required
-                      className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all"
+                      aria-invalid={Boolean(errors.email)}
+                      className={`w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border text-sm text-white placeholder:text-white/45 focus:bg-white/[0.1] focus:ring-2 focus:outline-none transition-all ${
+                        errors.email
+                          ? "border-red-400/80 focus:border-red-400 focus:ring-red-400/25"
+                          : "border-white/25 hover:border-white/40 focus:border-primary focus:ring-primary/25"
+                      }`}
                     />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
+                    )}
                   </div>
 
                   <div>
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-1.5">
-                      Project Details
+                      Project Details <span className="text-red-400">*</span>
                     </label>
                     <textarea
                       name="message"
                       placeholder="Tell us about your web, mobile, cloud, SAP, or AI goals..."
                       rows={3}
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        clearError("message");
+                      }}
+                      onBlur={() => handleBlur("message", message)}
                       required
-                      className="w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border border-white/25 hover:border-white/40 text-sm text-white placeholder:text-white/45 focus:border-primary focus:bg-white/[0.1] focus:ring-2 focus:ring-primary/25 focus:outline-none transition-all resize-none"
+                      aria-invalid={Boolean(errors.message)}
+                      className={`w-full rounded-xl bg-white/[0.07] px-4 py-2.5 border text-sm text-white placeholder:text-white/45 focus:bg-white/[0.1] focus:ring-2 focus:outline-none transition-all resize-none ${
+                        errors.message
+                          ? "border-red-400/80 focus:border-red-400 focus:ring-red-400/25"
+                          : "border-white/25 hover:border-white/40 focus:border-primary focus:ring-primary/25"
+                      }`}
                     ></textarea>
+                    {errors.message && (
+                      <p className="mt-1.5 text-xs text-red-400">{errors.message}</p>
+                    )}
                   </div>
 
                   {status === "success" && (

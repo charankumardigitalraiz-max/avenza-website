@@ -14,13 +14,14 @@
     "sticky_header": true
   },
   "params": {
-    "contact_form_action": "#",
-    "checklist_form_action": "#",
-    "apply_form_action": "#",
-    "copyright": "Copyright &copy; 2026 <strong><a href=\"https://avenzainnovationsolutions.com\">Avenza Innovation Solutions</a></strong>. All Rights Reserved.",
+    "contact_form_action": "/api/contact",
+    "checklist_form_action": "/api/lead",
+    "apply_form_action": "/api/apply",
+    "copyright": "Copyright &copy; 2027 <strong><a href=\"https://avenzainnovationsolutions.com\">Avenza Innovation Solutions</a></strong>. All Rights Reserved. | Designed by <strong>DigitalRaiz Creative Solution</strong>",
     "footer_tagline": "Engineering scalable software, cloud infrastructure, cybersecurity, and AI solutions for modern enterprises.",
-    "footer_email": "contact@avenzainnovationsolutions.com",
-    "footer_phone": "(+1) 800-555-0194"
+    "footer_email": "avenzainnovationsolutions@gmail.com",
+    "footer_phone": "+91 8978928833",
+    "footer_address": "#808, 8th floor, Manjeera Majestic Commercial,\nKPHB-JNTU road, Hyderabad 500085"
   },
   "navigation_button": {
     "enable": true,

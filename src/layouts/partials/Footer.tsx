@@ -38,7 +38,7 @@ const Footer: React.FC = () => {
 
   const columns = [
     { title: footer_col_1_title, items: footer_primary },
-    { title: footer_col_2_title, items: footer_resource },
+    // { title: footer_col_2_title, items: footer_resource },
     { title: footer_col_3_title, items: footer_legal },
   ];
 
@@ -66,48 +66,43 @@ const Footer: React.FC = () => {
 
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 pb-10">
-          {/* Left Brand, Contact & Social Column */}
-          <div className="lg:col-span-5 flex flex-col items-start">
+          {/* Left Brand & Social Column */}
+          <div className="lg:col-span-4 flex flex-col items-start">
             <Logo />
 
-            <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed max-w-md">
+            <p className="mt-4 text-sm sm:text-[15px] text-white/85 leading-relaxed max-w-md">
               {config.params.footer_tagline}
             </p>
 
-            {/* Clean Direct Contact Links */}
-            <div className="mt-5 flex flex-col gap-2.5">
-              <a
-                href={`mailto:${config.params.footer_email}`}
-                className="group inline-flex items-center gap-2.5 text-sm sm:text-[15px] text-white/85 hover:text-white transition-colors"
-              >
-                <DynamicIcon
-                  icon="FaEnvelope"
-                  className="text-primary text-sm shrink-0 group-hover:scale-110 transition-transform"
-                />
-                <span>{config.params.footer_email}</span>
-              </a>
+            <p className="mt-3 text-xs sm:text-sm text-white/60 leading-relaxed max-w-md">
+              From rapid MVPs to mission-critical enterprise modernization, we
+              partner with ambitious teams to deliver secure, high-performance
+              digital products across India and global markets.
+            </p>
 
-              <a
-                href={`tel:${config.params.footer_phone}`}
-                className="group inline-flex items-center gap-2.5 text-sm sm:text-[15px] text-white/85 hover:text-white transition-colors"
-              >
-                <DynamicIcon
-                  icon="FaPhone"
-                  className="text-primary text-sm shrink-0 group-hover:scale-110 transition-transform"
-                />
-                <span>{config.params.footer_phone}</span>
-              </a>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["Web & Mobile", "Cloud & SAP", "AI Solutions", "Cybersecurity"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-white/80"
+                  >
+                    <span className="size-1 rounded-full bg-primary" />
+                    {item}
+                  </span>
+                )
+              )}
             </div>
 
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <Social className="social-icons" source={socialLinks} />
-            </div>
+            </div> */}
           </div>
 
-          {/* Right Open 3-Column Icon Navigation */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 lg:pl-6">
+          {/* Right Navigation + Highlighted Contact Column */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-12 gap-x-6 gap-y-8 lg:pl-6 items-start">
             {columns.map((col, cIdx) => (
-              <div key={cIdx} className="last:col-span-2 sm:last:col-span-1">
+              <div key={cIdx} className="sm:col-span-3">
                 <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-primary pb-2.5 mb-4 border-b border-white/10">
                   {col.title}
                 </h3>
@@ -134,6 +129,66 @@ const Footer: React.FC = () => {
                 </ul>
               </div>
             ))}
+
+            {/* Open Right-Side Contact Column (Typography Highlight) */}
+            <div className="col-span-2 sm:col-span-6">
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-primary pb-2.5 mb-4 border-b border-white/10">
+                Get in Touch
+              </h3>
+
+              <div className="flex flex-col gap-4">
+                <a
+                  href={`tel:${config.params.footer_phone}`}
+                  className="group flex items-start gap-3 transition-colors"
+                >
+                  <DynamicIcon
+                    icon="FaPhone"
+                    className="text-primary text-sm shrink-0 mt-1 group-hover:scale-110 transition-transform"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                      Call Us
+                    </span>
+                    <span className="block text-lg font-bold tracking-wide text-white group-hover:text-primary transition-colors">
+                      {config.params.footer_phone}
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={`mailto:${config.params.footer_email}`}
+                  className="group flex items-start gap-3 transition-colors"
+                >
+                  <DynamicIcon
+                    icon="FaEnvelope"
+                    className="text-primary text-sm shrink-0 mt-1 group-hover:scale-110 transition-transform"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                      Email Us
+                    </span>
+                    <span className="block text-sm sm:text-[15px] font-semibold text-white break-all group-hover:text-primary transition-colors">
+                      {config.params.footer_email}
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3">
+                  <DynamicIcon
+                    icon="FaLocationDot"
+                    className="text-primary text-sm shrink-0 mt-1"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                      Office Address
+                    </span>
+                    <span className="block text-sm sm:text-[15px] font-medium text-white/95 leading-relaxed whitespace-pre-line">
+                      {config.params.footer_address}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -150,10 +205,10 @@ const Footer: React.FC = () => {
             />
 
             <div className="flex items-center justify-center sm:justify-end gap-5">
-              <span className="inline-flex items-center gap-2 text-xs text-emerald-300/90 font-medium">
+              {/* <span className="inline-flex items-center gap-2 text-xs text-emerald-300/90 font-medium">
                 <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Enterprise Systems Online
-              </span>
+              </span> */}
 
               <button
                 type="button"
