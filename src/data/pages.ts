@@ -490,8 +490,8 @@ export const contactData: Contact = {
       {
         type: "email",
         title: "Email Us",
-        detail: "avenzainnovationsolutions@gmail.com",
-        link: "mailto:avenzainnovationsolutions@gmail.com",
+        detail: "contact@avenzainnovationsolutions.com\ninfo@avenzainnovationsolutions.com",
+        link: "mailto:contact@avenzainnovationsolutions.com",
         icon: "FaEnvelope",
       },
       {

@@ -142,12 +142,81 @@ const ContactPage: React.FC = () => {
                 {contactData.contact_info?.enable &&
                   contactData.contact_info.items.map((item, idx) => {
                     const href =
-                      item.link ||
-                      (item.type === "email"
-                        ? `mailto:${item.detail}`
-                        : item.type === "phone"
-                          ? `tel:${item.detail}`
-                          : undefined);
+                      item.type === "phone"
+                        ? `tel:${item.detail.replace(/[^\d+]/g, "")}`
+                        : item.type === "email"
+                          ? `mailto:${item.detail.trim()}`
+                          : item.link;
+
+                    const openEmail = (
+                      e: React.MouseEvent<HTMLAnchorElement>,
+                      email: string
+                    ) => {
+                      e.stopPropagation();
+                      const clean = email.trim();
+                      if (navigator.clipboard?.writeText) {
+                        navigator.clipboard.writeText(clean).catch(() => {});
+                      }
+                      const isMobile = /Android|iPhone|iPad|iPod/i.test(
+                        navigator.userAgent
+                      );
+                      if (!isMobile) {
+                        e.preventDefault();
+                        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(clean)}`;
+                        window.open(gmailUrl, "_blank", "noopener,noreferrer");
+                      }
+                    };
+
+                    const cardClass =
+                      "group flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl border border-white/12 bg-linear-to-br from-light/85 via-body/95 to-primary/10 hover:border-primary/55 transition-all duration-300 hover:-translate-y-1 cursor-pointer";
+
+                    if (item.type === "email") {
+                      const emails = item.detail
+                        .split(/\r?\n/)
+                        .map((s) => s.trim())
+                        .filter(Boolean);
+
+                      return (
+                        <div key={idx} className={cardClass}>
+                          <div className="flex items-start gap-4 min-w-0">
+                            <div className="size-12 rounded-xl bg-primary/15 border border-primary/35 text-primary grid place-items-center shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110">
+                              <DynamicIcon
+                                icon={item.icon ?? "FaEnvelope"}
+                                className="text-xl"
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 leading-snug">
+                                {item.title}
+                              </h3>
+                              <div className="flex flex-col gap-1 mt-1">
+                                {emails.map((email) => (
+                                  <a
+                                    key={email}
+                                    href={`mailto:${email}`}
+                                    onClick={(e) => openEmail(e, email)}
+                                    className="text-sm sm:text-[15px] font-semibold text-white hover:text-primary transition-colors break-all"
+                                  >
+                                    {email}
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                          <a
+                            href={`mailto:${emails[0]}`}
+                            onClick={(e) => openEmail(e, emails[0])}
+                            aria-label="Send email"
+                            className="size-8 rounded-full bg-white/5 border border-white/12 hover:bg-primary hover:border-primary text-white grid place-items-center shrink-0 transition-all duration-300"
+                          >
+                            <DynamicIcon
+                              icon="FaArrowRight"
+                              className="text-[11px] transition-transform duration-300 group-hover:translate-x-0.5"
+                            />
+                          </a>
+                        </div>
+                      );
+                    }
 
                     const cardBody = (
                       <>
@@ -159,10 +228,10 @@ const ContactPage: React.FC = () => {
                             />
                           </div>
                           <div className="min-w-0">
-                            <h3 className="font-secondary font-bold text-lg text-white group-hover:text-primary transition-colors leading-snug">
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 leading-snug">
                               {item.title}
                             </h3>
-                            <p className="text-sm sm:text-base text-text-light/80 truncate mt-0.5">
+                            <p className="text-base sm:text-[17px] font-semibold text-white group-hover:text-primary transition-colors leading-snug mt-1">
                               {item.detail}
                             </p>
                           </div>
@@ -175,9 +244,6 @@ const ContactPage: React.FC = () => {
                         </span>
                       </>
                     );
-
-                    const cardClass =
-                      "group flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl border border-white/12 bg-linear-to-br from-light/85 via-body/95 to-primary/10 hover:border-primary/55 transition-all duration-300 hover:-translate-y-1 cursor-pointer";
 
                     if (item.type === "calendar") {
                       return (

@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import express from "express";
 import multer from "multer";
 import nodemailer from "nodemailer";
+import { isMongoConfigured, saveFormSubmission } from "./db.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -263,6 +264,7 @@ app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
     smtpConfigured: Boolean(SMTP_PASS),
+    mongoConfigured: isMongoConfigured(),
     mailTo: MAIL_TO,
   });
 });
@@ -315,6 +317,12 @@ app.post("/api/contact", async (req, res) => {
       ctaLabel: `Reply to ${name}`,
       ctaHref: `mailto:${email}?subject=${encodeURIComponent("Re: Your inquiry with Avenza Innovation Solutions")}`,
     });
+
+    try {
+      await saveFormSubmission("contacts", { name, email, phone, message });
+    } catch (dbErr) {
+      console.error("[/api/contact] MongoDB save error:", dbErr);
+    }
 
     await sendEmail({
       subject: `New Contact Inquiry from ${name}`,
@@ -393,6 +401,22 @@ app.post("/api/apply", (req, res) => {
         ctaHref: `mailto:${email}?subject=${encodeURIComponent("Re: Your application at Avenza Innovation Solutions")}`,
       });
 
+      try {
+        await saveFormSubmission("applications", {
+          name,
+          email,
+          whyApplying,
+          cv: {
+            filename: safeFileName,
+            contentType: req.file.mimetype,
+            size: req.file.size,
+            data: req.file.buffer,
+          },
+        });
+      } catch (dbErr) {
+        console.error("[/api/apply] MongoDB save error:", dbErr);
+      }
+
       await sendEmail({
         subject: `New Job Application from ${name}`,
         text,
@@ -451,6 +475,12 @@ app.post("/api/lead", async (req, res) => {
       ctaHref: `mailto:${email}?subject=${encodeURIComponent("Your Free Checklist from Avenza Innovation Solutions")}`,
     });
 
+    try {
+      await saveFormSubmission("leads", { name, email });
+    } catch (dbErr) {
+      console.error("[/api/lead] MongoDB save error:", dbErr);
+    }
+
     await sendEmail({
       subject: `New Free Checklist Lead: ${name}`,
       text,
@@ -483,6 +513,11 @@ app.listen(PORT, () => {
   if (!SMTP_PASS) {
     console.warn(
       "[Warning] SMTP_PASS is empty. Add your Gmail App Password to .env before sending emails."
+    );
+  }
+  if (!isMongoConfigured()) {
+    console.warn(
+      "[Warning] MONGODB_URI is empty. Form submissions will not be stored in MongoDB."
     );
   }
 });

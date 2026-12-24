@@ -26,3 +26,6 @@ pnpm-debug.log*
 .claude
 # ide
 .idea/
+
+# archives
+*.zip

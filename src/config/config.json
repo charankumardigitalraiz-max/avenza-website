@@ -4,8 +4,8 @@
     "base_url": "https://avenzainnovationsolutions.com",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/favicon.svg",
-    "logo": "/images/logo.svg",
+    "favicon": "/images/favicon.png",
+    "logo": "/images/logo-light.webp",
     "logo_width": "210",
     "logo_height": "50",
     "logo_text": "Avenza Innovation Solutions"
@@ -17,9 +17,10 @@
     "contact_form_action": "/api/contact",
     "checklist_form_action": "/api/lead",
     "apply_form_action": "/api/apply",
-    "copyright": "Copyright &copy; 2027 <strong><a href=\"https://avenzainnovationsolutions.com\">Avenza Innovation Solutions</a></strong>. All Rights Reserved. | Designed by <strong>DigitalRaiz Creative Solution</strong>",
+    "copyright": "Copyright &copy; 2027 <strong><a href=\"https://avenzainnovationsolutions.com\">Avenza Innovation Solutions</a></strong>. All Rights Reserved. | Designed by <strong><a href=\"https://digitalraiz.co.in/\" target=\"_blank\" rel=\"noopener noreferrer\">DigitalRaiz Creative Solutions Private Limited</a></strong>",
     "footer_tagline": "Engineering scalable software, cloud infrastructure, cybersecurity, and AI solutions for modern enterprises.",
-    "footer_email": "avenzainnovationsolutions@gmail.com",
+    "footer_email": "contact@avenzainnovationsolutions.com",
+    "footer_email_secondary": "info@avenzainnovationsolutions.com",
     "footer_phone": "+91 8978928833",
     "footer_address": "#808, 8th floor, Manjeera Majestic Commercial,\nKPHB-JNTU road, Hyderabad 500085"
   },

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Logo from "@/components/Logo";
 import Social from "@/components/Social";
 import DynamicIcon from "@/helpers/DynamicIcon";
@@ -31,6 +31,39 @@ const Footer: React.FC = () => {
     footer_col_3_title,
   } = menu as Menu;
   const { main: socialLinks } = social as SocialType;
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+
+  const phoneHref = `tel:${config.params.footer_phone.replace(/[^\d+]/g, "")}`;
+  const emailAddresses = [
+    config.params.footer_email?.trim(),
+    config.params.footer_email_secondary?.trim(),
+  ].filter(Boolean) as string[];
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    config.params.footer_address.replace(/\n/g, " ")
+  )}`;
+
+  const copyEmail = (email: string) => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email).catch(() => {});
+    }
+    setCopiedEmail(email);
+    window.setTimeout(() => setCopiedEmail(null), 2000);
+  };
+
+  const handleEmailClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    email: string
+  ) => {
+    copyEmail(email);
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    // On Android & iOS, let native mailto: open the Mail/Gmail app directly.
+    // On desktop browsers (where mailto: often has no handler configured), open Gmail compose.
+    if (!isMobile) {
+      e.preventDefault();
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+      window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
+    }
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -138,7 +171,7 @@ const Footer: React.FC = () => {
 
               <div className="flex flex-col gap-4">
                 <a
-                  href={`tel:${config.params.footer_phone}`}
+                  href={phoneHref}
                   className="group flex items-start gap-3 transition-colors"
                 >
                   <DynamicIcon
@@ -155,38 +188,65 @@ const Footer: React.FC = () => {
                   </div>
                 </a>
 
-                <a
-                  href={`mailto:${config.params.footer_email}`}
-                  className="group flex items-start gap-3 transition-colors"
-                >
+                <div className="flex items-start gap-3">
                   <DynamicIcon
                     icon="FaEnvelope"
-                    className="text-primary text-sm shrink-0 mt-1 group-hover:scale-110 transition-transform"
+                    className="text-primary text-sm shrink-0 mt-1"
                   />
                   <div className="min-w-0">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
                       Email Us
                     </span>
-                    <span className="block text-sm sm:text-[15px] font-semibold text-white break-all group-hover:text-primary transition-colors">
-                      {config.params.footer_email}
-                    </span>
+                    <div className="flex flex-col gap-1.5 mt-0.5">
+                      {emailAddresses.map((email) => (
+                        <div key={email} className="flex items-center flex-wrap gap-2">
+                          <a
+                            href={`mailto:${email}`}
+                            onClick={(e) => handleEmailClick(e, email)}
+                            className="text-sm sm:text-[15px] font-semibold text-white break-all hover:text-primary transition-colors cursor-pointer"
+                          >
+                            {email}
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => copyEmail(email)}
+                            aria-label={`Copy ${email}`}
+                            title={`Copy ${email}`}
+                            className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-white/55 hover:text-primary transition-colors cursor-pointer"
+                          >
+                            <DynamicIcon
+                              icon={copiedEmail === email ? "FaCheck" : "FaCopy"}
+                              className={`text-[11px] ${copiedEmail === email ? "text-emerald-400" : ""}`}
+                            />
+                            {copiedEmail === email && (
+                              <span className="text-emerald-400">Copied</span>
+                            )}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </a>
+                </div>
 
-                <div className="flex items-start gap-3">
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-3 transition-colors"
+                >
                   <DynamicIcon
                     icon="FaLocationDot"
-                    className="text-primary text-sm shrink-0 mt-1"
+                    className="text-primary text-sm shrink-0 mt-1 group-hover:scale-110 transition-transform"
                   />
                   <div className="min-w-0">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
                       Office Address
                     </span>
-                    <span className="block text-sm sm:text-[15px] font-medium text-white/95 leading-relaxed whitespace-pre-line">
+                    <span className="block text-sm sm:text-[15px] font-medium text-white/95 leading-relaxed whitespace-pre-line group-hover:text-primary transition-colors">
                       {config.params.footer_address}
                     </span>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -198,7 +258,7 @@ const Footer: React.FC = () => {
         <div className="container py-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p
-              className="text-xs sm:text-sm text-white/60 text-center sm:text-left"
+              className="text-xs sm:text-sm text-white/60 text-center sm:text-left [&_a]:hover:underline [&_a]:underline-offset-2 [&_a]:hover:text-white [&_a]:transition-colors"
               dangerouslySetInnerHTML={{
                 __html: markdownify(config.params.copyright) as string,
               }}
