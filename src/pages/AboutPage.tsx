@@ -8,6 +8,7 @@ import TeamCard from "@/layouts/components/TeamCard";
 import Features from "@/layouts/partials/Features";
 import Testimonial from "@/layouts/partials/Testimonial";
 import { aboutData } from "@/data/pages";
+import config from "@/config/config.json";
 import {
   ctaData,
   faqData,
@@ -92,63 +93,15 @@ const AboutPage: React.FC = () => {
                 </div>
 
                 {/* Centerpiece Avenza Logo Medallion */}
-                <div className="relative z-10 size-60 sm:size-72 lg:size-80 rounded-full border border-white/15 bg-linear-to-br from-light/90 via-body/95 to-primary/20 shadow-[0_24px_70px_-15px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] flex flex-col items-center justify-center text-center p-7 sm:p-9">
-                  <svg
-                    viewBox="0 0 40 40"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="size-24 sm:size-28 lg:size-32 mb-4"
-                  >
-                    <defs>
-                      <linearGradient
-                        id="aboutAvenzaOrbit1"
-                        x1="4"
-                        y1="8"
-                        x2="36"
-                        y2="32"
-                        gradientUnits="userSpaceOnUse"
-                      >
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="100%" stopColor="var(--color-primary)" />
-                      </linearGradient>
-                      <linearGradient
-                        id="aboutAvenzaOrbit2"
-                        x1="36"
-                        y1="8"
-                        x2="4"
-                        y2="32"
-                        gradientUnits="userSpaceOnUse"
-                      >
-                        <stop offset="0%" stopColor="var(--color-primary)" />
-                        <stop offset="100%" stopColor="var(--color-primary-light)" />
-                      </linearGradient>
-                    </defs>
-                    <ellipse
-                      cx="20"
-                      cy="20"
-                      rx="16"
-                      ry="7.5"
-                      transform="rotate(-35 20 20)"
-                      stroke="url(#aboutAvenzaOrbit1)"
-                      strokeWidth="2.2"
-                    />
-                    <ellipse
-                      cx="20"
-                      cy="20"
-                      rx="16"
-                      ry="7.5"
-                      transform="rotate(35 20 20)"
-                      stroke="url(#aboutAvenzaOrbit2)"
-                      strokeWidth="2.2"
-                    />
-                    <circle cx="20" cy="20" r="3.6" fill="#FFFFFF" />
-                  </svg>
-                  <span className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.03em] text-white font-secondary leading-none">
-                    avenza
-                  </span>
-                  <span className="mt-2 text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-                    Innovative Solutions
-                  </span>
+                <div className="relative z-10 size-60 sm:size-72 lg:size-80 rounded-full border border-white/15 bg-linear-to-br from-light/90 via-body/95 to-primary/20 shadow-[0_24px_70px_-15px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] flex items-center justify-center p-8 sm:p-10">
+                  <img
+                    src={config.site.logo}
+                    alt={config.site.title}
+                    width={815}
+                    height={430}
+                    className="w-full h-auto max-w-[200px] sm:max-w-[230px] lg:max-w-[250px] object-contain drop-shadow-[0_8px_24px_rgba(56,189,248,0.22)]"
+                    draggable={false}
+                  />
                 </div>
               </div>
             </div>

@@ -20,7 +20,7 @@ const Logo: React.FC<LogoProps> = ({ src, className = "" }) => {
         alt={title}
         width={180}
         height={95}
-        className="h-11 sm:h-12 md:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+        className="h-11 sm:h-12 md:h-13 w-auto object-contain brightness-125 contrast-115 saturate-140 drop-shadow-[0_0_12px_rgba(34,211,238,0.45)] transition-all duration-300 group-hover:scale-[1.04] group-hover:brightness-135 group-hover:drop-shadow-[0_0_18px_rgba(56,189,248,0.75)]"
         draggable={false}
       />
     </a>
